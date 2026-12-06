@@ -68,7 +68,7 @@ export default function AppLayout() {
   }, [previewNotice])
 
   return (
-    <div className="mm-app-shell flex min-h-dvh bg-[#F7F8FA] text-[#0F1115]">
+    <div className="mm-app-shell flex min-h-dvh bg-[#F5F2EB] text-[#161513]">
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => setOpenPathname(null)}

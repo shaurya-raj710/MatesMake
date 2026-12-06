@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
-/* Bricolage Grotesque for crisp editorial headings; Manrope & Plus Jakarta Sans for readable UI */
+/* Bricolage Grotesque for bold headings; Plus Jakarta Sans & DM Sans for UI; DM Mono for subtle metadata */
 @theme {
-  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-display: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   --mm-accent: #facc15;
-  --mm-accent-soft: #fef9c3;
-  --mm-accent-ink: #0f1115;
-  --mm-app-bg: #f7f8fa;
-  --mm-surface: #ffffff;
-  --mm-surface-muted: #f3f4f6;
-  --mm-border: #e5e7eb;
-  --mm-text: #0f1115;
-  --mm-text-muted: #4b5563;
+  --mm-accent-soft: #fef3c7;
+  --mm-accent-ink: #161513;
+  --mm-app-bg: #f5f2eb;
+  --mm-surface: #fcfbf7;
+  --mm-surface-muted: #efeae0;
+  --mm-border: #e2dcd0;
+  --mm-text: #161513;
+  --mm-text-muted: #4b4842;
 }
 
 /* Accent options controlled from Settings -> Appearance */
@@ -39,7 +40,7 @@ html[data-accent="black"] {
 
 /* Font switching controlled from Settings -> Appearance */
 html[data-font="jakarta"] {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 }
 
 /* Font size & Accessibility larger text controlled from Settings */
@@ -164,10 +165,10 @@ html[data-reduce-motion="true"] *::after {
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f7f8fa;
-    color: #0f1115;
+    background-color: #f5f2eb;
+    color: #161513;
     font-family: var(--font-sans);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   h1,
@@ -175,7 +176,7 @@ html[data-reduce-motion="true"] *::after {
   h3,
   .font-display {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 800;
   }
 
   @media (prefers-reduced-motion: reduce) {

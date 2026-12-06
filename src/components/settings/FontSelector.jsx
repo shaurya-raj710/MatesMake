@@ -3,15 +3,15 @@
 const fontOptions = [
   {
     id: 'manrope',
-    label: 'Manrope (Default)',
-    sample: 'Clean geometric readability for daily student collaboration.',
-    familyStyle: '"Manrope", system-ui, sans-serif',
+    label: 'Plus Jakarta Sans (Default)',
+    sample: 'Thick, warm geometric readability for daily student collaboration.',
+    familyStyle: '"Plus Jakarta Sans", system-ui, sans-serif',
   },
   {
     id: 'jakarta',
-    label: 'Plus Jakarta Sans',
-    sample: 'Warm, crisp modern sans-serif with generous spacing.',
-    familyStyle: '"Plus Jakarta Sans", system-ui, sans-serif',
+    label: 'DM Sans',
+    sample: 'Crisp, friendly editorial sans-serif with balanced weight.',
+    familyStyle: '"DM Sans", system-ui, sans-serif',
   },
 ]
 

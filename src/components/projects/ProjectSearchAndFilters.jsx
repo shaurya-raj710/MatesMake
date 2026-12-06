@@ -7,6 +7,7 @@ import {
   exploreSortOptions,
   exploreStatusOptions,
 } from '../../data/exploreProjectsData'
+import FilterDropdown from './FilterDropdown'
 
 export default function ProjectSearchAndFilters({
   filters,
@@ -17,7 +18,6 @@ export default function ProjectSearchAndFilters({
 }) {
   const [showMobileFilters, setShowMobileFilters] = useState(false)
 
-  // Collect active filters for removable chips
   const activeChips = []
   if (filters.search.trim()) {
     activeChips.push({
@@ -74,22 +74,22 @@ export default function ProjectSearchAndFilters({
   return (
     <section
       aria-label="Search and filter projects"
-      className="mm-surface-card rounded-xl border border-[#E5E7EB] bg-white p-4 sm:p-5"
+      className="mm-surface-card relative z-20 rounded-2xl border border-[#E2DCD0] bg-[#FCFBF7] p-4 sm:p-5"
     >
       {/* Top row: Search input + Sort dropdown + Mobile Filters toggle */}
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
-        <div className="mm-surface-muted flex flex-1 items-center gap-2.5 rounded-lg border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2.5 focus-within:border-[#0F1115] focus-within:bg-white">
+        <div className="mm-surface-muted flex flex-1 items-center gap-2.5 rounded-xl border border-[#DED7C8] bg-[#F5F2EB] px-3.5 py-2.5 transition-colors focus-within:border-[#161513] focus-within:bg-[#FCFBF7]">
           <svg
             viewBox="0 0 20 20"
             fill="none"
-            className="h-4 w-4 shrink-0 text-[#6B7280]"
+            className="h-4 w-4 shrink-0 text-[#4B4842]"
             aria-hidden="true"
           >
-            <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.8" />
+            <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="2" />
             <path
               d="M13.5 13.5L17 17"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2"
               strokeLinecap="round"
             />
           </svg>
@@ -99,7 +99,7 @@ export default function ProjectSearchAndFilters({
             onChange={(e) => onChangeFilter('search', e.target.value)}
             placeholder="Search by project name, description, or skills..."
             aria-label="Search projects"
-            className="w-full bg-transparent text-sm font-medium text-[#0F1115] placeholder:text-[#6B7280] focus:outline-none"
+            className="w-full bg-transparent text-sm font-semibold text-[#161513] placeholder:text-[#6B665D] focus:outline-none"
           />
         </div>
 
@@ -109,189 +109,124 @@ export default function ProjectSearchAndFilters({
             type="button"
             onClick={() => setShowMobileFilters(!showMobileFilters)}
             aria-expanded={showMobileFilters}
-            className="mm-surface-card mm-surface-text inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#D1D5DB] bg-white px-3.5 py-2.5 text-xs font-bold text-[#0F1115] md:hidden"
+            className="mm-surface-muted mm-surface-text inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#DED7C8] bg-[#F5F2EB] px-3.5 py-2 text-xs font-bold text-[#161513] transition-colors hover:border-[#B9B09E] md:hidden"
           >
             <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden="true">
               <path
                 d="M3 5H17M5.5 10H14.5M8 15H12"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="2"
                 strokeLinecap="round"
               />
             </svg>
             <span>Filters {activeChips.length > 0 ? `(${activeChips.length})` : ''}</span>
           </button>
 
-          {/* Sort dropdown */}
+          {/* Custom Sort dropdown */}
           <div className="flex items-center gap-2">
-            <label
-              htmlFor="sort-projects"
-              className="mm-surface-subtext hidden text-xs font-bold text-[#4B5563] sm:inline"
-            >
+            <span className="mm-surface-subtext hidden text-xs font-bold text-[#4B4842] sm:inline">
               Sort:
-            </label>
-            <select
-              id="sort-projects"
-              value={filters.sort}
-              onChange={(e) => onChangeFilter('sort', e.target.value)}
-              className="mm-surface-card mm-surface-text cursor-pointer rounded-lg border border-[#D1D5DB] bg-white px-3 py-2.5 text-xs font-bold text-[#0F1115] focus:border-[#0F1115] focus:outline-none"
-            >
-              {exploreSortOptions.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+            </span>
+            <div className="w-40">
+              <FilterDropdown
+                id="sort-projects"
+                compact
+                value={filters.sort}
+                options={exploreSortOptions.map((o) => ({
+                  value: o.id,
+                  label: o.label,
+                }))}
+                onChange={(val) => onChangeFilter('sort', val)}
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Compact 6-filter grid (always visible on md+, expandable on mobile) */}
+      {/* Compact 6-filter grid using custom styled FilterDropdowns */}
       <div
-        className={`mt-4 grid-cols-1 gap-2.5 border-t border-[#E5E7EB] pt-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 ${
-          showMobileFilters ? 'grid' : 'hidden md:grid'
+        className={`mt-4 grid-cols-1 gap-3 border-t border-[#E2DCD0] pt-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 ${
+          showMobileFilters ? 'grid animate-panel' : 'hidden md:grid'
         }`}
       >
-        {/* 1. Category */}
-        <div>
-          <label
-            htmlFor="filter-category"
-            className="mm-surface-subtext mb-1 block text-[11px] font-bold text-[#4B5563]"
-          >
-            Category
-          </label>
-          <select
-            id="filter-category"
-            value={filters.category}
-            onChange={(e) => onChangeFilter('category', e.target.value)}
-            className="mm-surface-muted mm-surface-text w-full cursor-pointer rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-2 text-xs font-semibold text-[#0F1115] focus:border-[#0F1115] focus:outline-none"
-          >
-            <option value="all">All Categories</option>
-            {exploreCategoryOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FilterDropdown
+          id="filter-category"
+          label="Category"
+          compact
+          value={filters.category}
+          options={[
+            { value: 'all', label: 'All Categories' },
+            ...exploreCategoryOptions,
+          ]}
+          onChange={(val) => onChangeFilter('category', val)}
+        />
 
-        {/* 2. Project Status */}
-        <div>
-          <label
-            htmlFor="filter-status"
-            className="mm-surface-subtext mb-1 block text-[11px] font-bold text-[#4B5563]"
-          >
-            Project Status
-          </label>
-          <select
-            id="filter-status"
-            value={filters.status}
-            onChange={(e) => onChangeFilter('status', e.target.value)}
-            className="mm-surface-muted mm-surface-text w-full cursor-pointer rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-2 text-xs font-semibold text-[#0F1115] focus:border-[#0F1115] focus:outline-none"
-          >
-            <option value="all">All Statuses</option>
-            {exploreStatusOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FilterDropdown
+          id="filter-status"
+          label="Project Status"
+          compact
+          value={filters.status}
+          options={[
+            { value: 'all', label: 'All Statuses' },
+            ...exploreStatusOptions,
+          ]}
+          onChange={(val) => onChangeFilter('status', val)}
+        />
 
-        {/* 3. Difficulty */}
-        <div>
-          <label
-            htmlFor="filter-difficulty"
-            className="mm-surface-subtext mb-1 block text-[11px] font-bold text-[#4B5563]"
-          >
-            Difficulty
-          </label>
-          <select
-            id="filter-difficulty"
-            value={filters.difficulty}
-            onChange={(e) => onChangeFilter('difficulty', e.target.value)}
-            className="mm-surface-muted mm-surface-text w-full cursor-pointer rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-2 text-xs font-semibold text-[#0F1115] focus:border-[#0F1115] focus:outline-none"
-          >
-            <option value="all">All Levels</option>
-            {exploreDifficultyOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FilterDropdown
+          id="filter-difficulty"
+          label="Difficulty"
+          compact
+          value={filters.difficulty}
+          options={[
+            { value: 'all', label: 'All Levels' },
+            ...exploreDifficultyOptions,
+          ]}
+          onChange={(val) => onChangeFilter('difficulty', val)}
+        />
 
-        {/* 4. Collaboration Type */}
-        <div>
-          <label
-            htmlFor="filter-collaboration"
-            className="mm-surface-subtext mb-1 block text-[11px] font-bold text-[#4B5563]"
-          >
-            Collaboration
-          </label>
-          <select
-            id="filter-collaboration"
-            value={filters.collaboration}
-            onChange={(e) => onChangeFilter('collaboration', e.target.value)}
-            className="mm-surface-muted mm-surface-text w-full cursor-pointer rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-2 text-xs font-semibold text-[#0F1115] focus:border-[#0F1115] focus:outline-none"
-          >
-            <option value="all">All Modes</option>
-            {exploreCollaborationOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FilterDropdown
+          id="filter-collaboration"
+          label="Collaboration"
+          compact
+          value={filters.collaboration}
+          options={[
+            { value: 'all', label: 'All Modes' },
+            ...exploreCollaborationOptions,
+          ]}
+          onChange={(val) => onChangeFilter('collaboration', val)}
+        />
 
-        {/* 5. Required Skills */}
-        <div>
-          <label
-            htmlFor="filter-skill"
-            className="mm-surface-subtext mb-1 block text-[11px] font-bold text-[#4B5563]"
-          >
-            Required Skill
-          </label>
-          <select
-            id="filter-skill"
-            value={filters.skill}
-            onChange={(e) => onChangeFilter('skill', e.target.value)}
-            className="mm-surface-muted mm-surface-text w-full cursor-pointer rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-2 text-xs font-semibold text-[#0F1115] focus:border-[#0F1115] focus:outline-none"
-          >
-            <option value="all">All Skills</option>
-            {exploreSkillOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
+        <FilterDropdown
+          id="filter-skill"
+          label="Required Skill"
+          compact
+          value={filters.skill}
+          options={[
+            { value: 'all', label: 'All Skills' },
+            ...exploreSkillOptions,
+          ]}
+          onChange={(val) => onChangeFilter('skill', val)}
+        />
 
-        {/* 6. Team Availability */}
-        <div>
-          <label
-            htmlFor="filter-availability"
-            className="mm-surface-subtext mb-1 block text-[11px] font-bold text-[#4B5563]"
-          >
-            Availability
-          </label>
-          <select
-            id="filter-availability"
-            value={filters.availability}
-            onChange={(e) => onChangeFilter('availability', e.target.value)}
-            className="mm-surface-muted mm-surface-text w-full cursor-pointer rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-2 text-xs font-semibold text-[#0F1115] focus:border-[#0F1115] focus:outline-none"
-          >
-            <option value="all">All Teams</option>
-            <option value="open">Looking for teammates</option>
-            <option value="full">Team is full</option>
-          </select>
-        </div>
+        <FilterDropdown
+          id="filter-availability"
+          label="Availability"
+          compact
+          value={filters.availability}
+          options={[
+            { value: 'all', label: 'All Teams' },
+            { value: 'open', label: 'Looking for teammates' },
+            { value: 'full', label: 'Team is full' },
+          ]}
+          onChange={(val) => onChangeFilter('availability', val)}
+        />
       </div>
 
       {/* Results summary + Active removable filter chips + Clear All */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] pt-3.5">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2DCD0] pt-3.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mm-surface-subtext tabular-nums text-xs font-bold text-[#4B5563]">
+          <span className="mm-surface-subtext tabular-nums text-xs font-bold text-[#4B4842]">
             Showing {filteredCount} of {totalCount} projects
           </span>
 
@@ -300,7 +235,7 @@ export default function ProjectSearchAndFilters({
               key={chip.key}
               type="button"
               onClick={() => onChangeFilter(chip.key, chip.resetValue)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#FACC15] bg-[#FEF9C3] px-2.5 py-0.5 text-xs font-bold text-[#0F1115] transition-colors hover:bg-[#FDE047]"
+              className="animate-pop inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#EAB308] bg-[#FEF3C7] px-3 py-0.5 text-xs font-bold text-[#161513] transition-colors hover:bg-[#FDE68A]"
             >
               <span>{chip.label}</span>
               <span aria-hidden="true">×</span>
@@ -312,7 +247,7 @@ export default function ProjectSearchAndFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="mm-surface-text cursor-pointer text-xs font-bold text-[#0F1115] underline decoration-[#FACC15] decoration-2 underline-offset-4 hover:opacity-80"
+            className="mm-surface-text cursor-pointer text-xs font-bold text-[#161513] underline decoration-[#FACC15] decoration-2 underline-offset-4 hover:opacity-80"
           >
             Clear All Filters
           </button>

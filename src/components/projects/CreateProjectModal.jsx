@@ -6,6 +6,7 @@ import {
   exploreSkillOptions,
   exploreStatusOptions,
 } from '../../data/exploreProjectsData'
+import FilterDropdown from './FilterDropdown'
 
 const emptyForm = {
   title: '',
@@ -13,11 +14,14 @@ const emptyForm = {
   detailedDescription: '',
   category: exploreCategoryOptions[0],
   difficulty: 'Beginner',
-  skillsText: '',
+  skills: [],
+  customSkill: '',
   collaborationType: 'Remote',
   requiredMembers: 3,
   status: 'Recruiting',
 }
+
+const presetSkills = exploreSkillOptions.filter((skill) => skill !== 'Other')
 
 export default function CreateProjectModal({ isOpen, onClose, onCreate }) {
   const dialogRef = useRef(null)
@@ -54,17 +58,40 @@ export default function CreateProjectModal({ isOpen, onClose, onCreate }) {
     if (errorMessage) setErrorMessage('')
   }
 
-  function handleAddSuggestedSkill(skillName) {
-    const existing = form.skillsText
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean)
-    if (existing.includes(skillName)) return
+  function toggleSkill(skillName) {
+    setForm((prev) => {
+      const exists = prev.skills.includes(skillName)
+      return {
+        ...prev,
+        skills: exists
+          ? prev.skills.filter((s) => s !== skillName)
+          : [...prev.skills, skillName],
+      }
+    })
+    if (errorMessage) setErrorMessage('')
+  }
+
+  function handleAddCustomSkill() {
+    const trimmed = form.customSkill.trim()
+    if (!trimmed) return
+    setForm((prev) => {
+      const exists = prev.skills.some(
+        (s) => s.toLowerCase() === trimmed.toLowerCase()
+      )
+      return {
+        ...prev,
+        skills: exists ? prev.skills : [...prev.skills, trimmed],
+        customSkill: '',
+      }
+    })
+    if (errorMessage) setErrorMessage('')
+  }
+
+  function adjustMembers(delta) {
     setForm((prev) => ({
       ...prev,
-      skillsText: [...existing, skillName].join(', '),
+      requiredMembers: Math.min(20, Math.max(1, prev.requiredMembers + delta)),
     }))
-    if (errorMessage) setErrorMessage('')
   }
 
   function handleSubmit(event) {
@@ -73,22 +100,19 @@ export default function CreateProjectModal({ isOpen, onClose, onCreate }) {
     const title = form.title.trim()
     const shortDescription = form.shortDescription.trim()
     const detailedDescription = form.detailedDescription.trim()
-    const skills = form.skillsText
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean)
-    const memberCount = Number(form.requiredMembers)
+    const pendingCustom = form.customSkill.trim()
+    const finalSkills =
+      pendingCustom &&
+      !form.skills.some((s) => s.toLowerCase() === pendingCustom.toLowerCase())
+        ? [...form.skills, pendingCustom]
+        : form.skills
 
     if (!title || !shortDescription || !detailedDescription) {
-      setErrorMessage('Please fill in the project name and both descriptions.')
+      setErrorMessage('Please enter a project name and both descriptions.')
       return
     }
-    if (skills.length === 0) {
-      setErrorMessage('Please add at least one required skill.')
-      return
-    }
-    if (!Number.isInteger(memberCount) || memberCount < 1 || memberCount > 20) {
-      setErrorMessage('Required team members must be between 1 and 20.')
+    if (finalSkills.length === 0) {
+      setErrorMessage('Select or add at least one required skill.')
       return
     }
 
@@ -98,13 +122,17 @@ export default function CreateProjectModal({ isOpen, onClose, onCreate }) {
       detailedDescription,
       category: form.category,
       difficulty: form.difficulty,
-      skills,
+      skills: finalSkills,
       collaborationType: form.collaborationType,
-      requiredMembers: memberCount,
+      requiredMembers: form.requiredMembers,
       status: form.status,
     })
     onClose()
   }
+
+  const customOnlySkills = form.skills.filter(
+    (skill) => !presetSkills.includes(skill)
+  )
 
   return (
     <dialog
@@ -126,68 +154,91 @@ export default function CreateProjectModal({ isOpen, onClose, onCreate }) {
         }
         pressedOutsideRef.current = false
       }}
-      className="mm-settings-card m-auto w-[min(94vw,38rem)] rounded-2xl border border-[#E5E7EB] bg-white p-0 text-[#0F1115] shadow-xl"
+      className="mm-settings-card m-auto max-h-[90dvh] w-[min(94vw,42rem)] overflow-y-auto rounded-2xl border border-[#DED7C8] bg-[#FCFBF7] p-0 text-[#161513] shadow-2xl"
     >
-      <form noValidate onSubmit={handleSubmit} className="animate-pop p-6 sm:p-7">
-        <div className="flex items-start justify-between gap-4 border-b border-[#E5E7EB] pb-4">
+      <form noValidate onSubmit={handleSubmit} className="animate-panel">
+        {/* Clean two-tone editorial header */}
+        <div className="mm-surface-muted flex items-start justify-between gap-4 border-b border-[#E2DCD0] bg-[#EFEAE0] px-6 py-5 sm:px-7">
           <div>
-            <span className="inline-block rounded-full bg-[#FEF9C3] px-2.5 py-0.5 text-[11px] font-bold text-[#0F1115]">
-              New Idea
-            </span>
             <h2
               id="create-project-heading"
-              className="font-display mm-settings-text mt-1.5 text-xl font-bold text-[#0F1115]"
+              className="font-display mm-surface-text text-xl font-extrabold tracking-tight text-[#161513] sm:text-2xl"
             >
-              Create Project
+              Create a Project
             </h2>
+            <p className="mm-surface-subtext mt-0.5 text-xs font-semibold text-[#4B4842] sm:text-sm">
+              Share what you are building so compatible teammates can find you.
+            </p>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close create project modal"
-            className="mm-surface-muted mm-surface-text flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-[#F9FAFB] text-[#0F1115] hover:bg-[#F3F4F6]"
+            className="mm-surface-card mm-surface-text flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#D6CFC0] bg-[#FCFBF7] text-[#161513] transition-colors hover:bg-[#E5DFD2]"
           >
             <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden="true">
               <path
                 d="M5 5L15 15M15 5L5 15"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="2.2"
                 strokeLinecap="round"
               />
             </svg>
           </button>
         </div>
 
-        {errorMessage && (
-          <div
-            role="alert"
-            className="mt-4 rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-3.5 py-2.5 text-xs font-bold text-[#B91C1C]"
-          >
-            {errorMessage}
-          </div>
-        )}
+        <div className="space-y-5 p-6 sm:p-7">
+          {errorMessage && (
+            <div
+              role="alert"
+              className="rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-2.5 text-xs font-bold text-[#B91C1C]"
+            >
+              {errorMessage}
+            </div>
+          )}
 
-        <div className="mt-5 space-y-4">
-          <div>
-            <label htmlFor="cp-title" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
-              Project Name *
-            </label>
-            <input
-              id="cp-title"
-              name="title"
-              type="text"
-              autoFocus
-              required
-              value={form.title}
-              onChange={handleChange}
-              placeholder="e.g. StudyGroup Finder"
-              className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-sm font-semibold text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
-            />
+          {/* Row 1: Project Name + Category */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+            <div className="sm:col-span-7">
+              <label
+                htmlFor="cp-title"
+                className="mm-surface-text block text-xs font-bold text-[#161513]"
+              >
+                Project Name *
+              </label>
+              <input
+                id="cp-title"
+                name="title"
+                type="text"
+                autoFocus
+                required
+                value={form.title}
+                onChange={handleChange}
+                placeholder="Campus Study Hub"
+                className="mm-surface-muted mm-surface-text mt-1.5 w-full rounded-xl border border-[#DED7C8] bg-[#F5F2EB] px-3.5 py-2.5 text-sm font-semibold text-[#161513] placeholder:text-[#7A746A] focus:border-[#161513] focus:bg-[#FCFBF7] focus:outline-none"
+              />
+            </div>
+
+            <div className="sm:col-span-5">
+              <FilterDropdown
+                id="cp-category"
+                label="Category"
+                value={form.category}
+                options={exploreCategoryOptions}
+                onChange={(val) =>
+                  setForm((prev) => ({ ...prev, category: val }))
+                }
+              />
+            </div>
           </div>
 
+          {/* Row 2: Short Description */}
           <div>
-            <label htmlFor="cp-short" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
+            <label
+              htmlFor="cp-short"
+              className="mm-surface-text block text-xs font-bold text-[#161513]"
+            >
               Short Description *
             </label>
             <input
@@ -197,13 +248,17 @@ export default function CreateProjectModal({ isOpen, onClose, onCreate }) {
               required
               value={form.shortDescription}
               onChange={handleChange}
-              placeholder="One-line summary shown on the project card"
-              className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-sm font-medium text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
+              placeholder="A brief summary shown on the project discovery card"
+              className="mm-surface-muted mm-surface-text mt-1.5 w-full rounded-xl border border-[#DED7C8] bg-[#F5F2EB] px-3.5 py-2.5 text-sm font-semibold text-[#161513] placeholder:text-[#7A746A] focus:border-[#161513] focus:bg-[#FCFBF7] focus:outline-none"
             />
           </div>
 
+          {/* Row 3: Detailed Description */}
           <div>
-            <label htmlFor="cp-detailed" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
+            <label
+              htmlFor="cp-detailed"
+              className="mm-surface-text block text-xs font-bold text-[#161513]"
+            >
               Detailed Description *
             </label>
             <textarea
@@ -213,153 +268,200 @@ export default function CreateProjectModal({ isOpen, onClose, onCreate }) {
               required
               value={form.detailedDescription}
               onChange={handleChange}
-              placeholder="What problem does it solve and what are you building?"
-              className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-sm font-medium text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
+              placeholder="Describe the goal, what stage it is in, and how teammates can contribute..."
+              className="mm-surface-muted mm-surface-text mt-1.5 w-full rounded-xl border border-[#DED7C8] bg-[#F5F2EB] px-3.5 py-2.5 text-sm font-semibold text-[#161513] placeholder:text-[#7A746A] focus:border-[#161513] focus:bg-[#FCFBF7] focus:outline-none"
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label htmlFor="cp-category" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
-                Category
-              </label>
-              <select
-                id="cp-category"
-                name="category"
-                value={form.category}
-                onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-sm font-semibold text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
-              >
-                {exploreCategoryOptions.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="cp-difficulty" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
-                Difficulty
-              </label>
-              <select
-                id="cp-difficulty"
-                name="difficulty"
-                value={form.difficulty}
-                onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-sm font-semibold text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
-              >
-                {exploreDifficultyOptions.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="cp-skills" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
-              Required Skills (comma separated) *
-            </label>
-            <input
-              id="cp-skills"
-              name="skillsText"
-              type="text"
-              required
-              value={form.skillsText}
-              onChange={handleChange}
-              placeholder="e.g. Python, React, UI/UX Design"
-              className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-sm font-semibold text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
-            />
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {exploreSkillOptions
-                .filter((item) => item !== 'Other')
-                .map((skill) => (
+          {/* Row 4: Interactive Skill Picker */}
+          <div className="mm-surface-muted rounded-2xl border border-[#E2DCD0] bg-[#F5F2EB] p-4">
+            <span className="mm-surface-text block text-xs font-bold text-[#161513]">
+              Required Skills *
+            </span>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {presetSkills.map((skill) => {
+                const selected = form.skills.includes(skill)
+                return (
                   <button
                     key={skill}
                     type="button"
-                    onClick={() => handleAddSuggestedSkill(skill)}
-                    className="mm-surface-muted mm-surface-text cursor-pointer rounded-md border border-[#E5E7EB] bg-[#F3F4F6] px-2 py-0.5 text-[11px] font-semibold text-[#374151] hover:border-[#0F1115]"
+                    aria-pressed={selected}
+                    onClick={() => toggleSkill(skill)}
+                    className={`cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-bold transition-all active:scale-95 ${
+                      selected
+                        ? 'border-[#161513] bg-[#FACC15] text-[#161513]'
+                        : 'mm-surface-card mm-surface-text border-[#DED7C8] bg-[#FCFBF7] text-[#3E3B36] hover:border-[#161513]'
+                    }`}
                   >
-                    + {skill}
+                    {selected ? `✓ ${skill}` : skill}
                   </button>
-                ))}
+                )
+              })}
+
+              {customOnlySkills.map((skill) => (
+                <button
+                  key={skill}
+                  type="button"
+                  aria-pressed="true"
+                  onClick={() => toggleSkill(skill)}
+                  className="cursor-pointer rounded-lg border border-[#161513] bg-[#FACC15] px-3 py-1.5 text-xs font-bold text-[#161513]"
+                >
+                  ✓ {skill} ×
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-3 flex gap-2">
+              <input
+                id="cp-custom-skill"
+                name="customSkill"
+                type="text"
+                value={form.customSkill}
+                onChange={handleChange}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    handleAddCustomSkill()
+                  }
+                }}
+                placeholder="Add another skill (e.g. Figma, Docker)"
+                aria-label="Add custom skill"
+                className="mm-surface-card mm-surface-text flex-1 rounded-lg border border-[#DED7C8] bg-[#FCFBF7] px-3 py-1.5 text-xs font-semibold text-[#161513] placeholder:text-[#7A746A] focus:border-[#161513] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={handleAddCustomSkill}
+                className="cursor-pointer rounded-lg border border-[#161513] bg-[#161513] px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#2F2D29]"
+              >
+                Add
+              </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {/* Row 5: Difficulty + Collaboration Mode segmented buttons */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="cp-collab" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
+              <span className="mm-surface-text mb-1.5 block text-xs font-bold text-[#161513]">
+                Difficulty
+              </span>
+              <div className="mm-surface-muted grid grid-cols-3 gap-1 rounded-xl border border-[#DED7C8] bg-[#F5F2EB] p-1">
+                {exploreDifficultyOptions.map((level) => {
+                  const active = form.difficulty === level
+                  return (
+                    <button
+                      key={level}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() =>
+                        setForm((prev) => ({ ...prev, difficulty: level }))
+                      }
+                      className={`cursor-pointer rounded-lg py-2 text-xs font-bold transition-all ${
+                        active
+                          ? 'bg-[#FCFBF7] text-[#161513] shadow-2xs ring-1 ring-[#161513]/15'
+                          : 'mm-surface-subtext text-[#4B4842] hover:text-[#161513]'
+                      }`}
+                    >
+                      {level}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div>
+              <span className="mm-surface-text mb-1.5 block text-xs font-bold text-[#161513]">
                 Collaboration Type
-              </label>
-              <select
-                id="cp-collab"
-                name="collaborationType"
-                value={form.collaborationType}
-                onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm font-semibold text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
-              >
-                {exploreCollaborationOptions.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
+              </span>
+              <div className="mm-surface-muted grid grid-cols-3 gap-1 rounded-xl border border-[#DED7C8] bg-[#F5F2EB] p-1">
+                {exploreCollaborationOptions.map((mode) => {
+                  const active = form.collaborationType === mode
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() =>
+                        setForm((prev) => ({
+                          ...prev,
+                          collaborationType: mode,
+                        }))
+                      }
+                      className={`cursor-pointer rounded-lg py-2 text-xs font-bold transition-all ${
+                        active
+                          ? 'bg-[#FCFBF7] text-[#161513] shadow-2xs ring-1 ring-[#161513]/15'
+                          : 'mm-surface-subtext text-[#4B4842] hover:text-[#161513]'
+                      }`}
+                    >
+                      {mode}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Row 6: Team Size Stepper + Project Status */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <span className="mm-surface-text mb-1.5 block text-xs font-bold text-[#161513]">
+                Required Team Members *
+              </span>
+              <div className="mm-surface-muted flex items-center justify-between rounded-xl border border-[#DED7C8] bg-[#F5F2EB] px-3 py-1.5">
+                <button
+                  type="button"
+                  onClick={() => adjustMembers(-1)}
+                  aria-label="Decrease required members"
+                  className="mm-surface-card mm-surface-text flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#DED7C8] bg-[#FCFBF7] text-base font-bold text-[#161513] hover:bg-[#EFEAE0]"
+                >
+                  −
+                </button>
+                <span className="mm-surface-text tabular-nums text-sm font-extrabold text-[#161513]">
+                  {form.requiredMembers}{' '}
+                  {form.requiredMembers === 1 ? 'member' : 'members'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => adjustMembers(1)}
+                  aria-label="Increase required members"
+                  className="mm-surface-card mm-surface-text flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#DED7C8] bg-[#FCFBF7] text-base font-bold text-[#161513] hover:bg-[#EFEAE0]"
+                >
+                  +
+                </button>
+              </div>
             </div>
 
             <div>
-              <label htmlFor="cp-members" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
-                Required Members *
-              </label>
-              <input
-                id="cp-members"
-                name="requiredMembers"
-                type="number"
-                min={1}
-                max={20}
-                required
-                value={form.requiredMembers}
-                onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm font-semibold text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="cp-status" className="mm-settings-text block text-xs font-bold text-[#0F1115]">
-                Project Status
-              </label>
-              <select
+              <FilterDropdown
                 id="cp-status"
-                name="status"
+                label="Project Status"
                 value={form.status}
-                onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-sm font-semibold text-[#0F1115] focus:border-[#0F1115] focus:bg-white focus:outline-none"
-              >
-                {exploreStatusOptions.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
+                options={exploreStatusOptions}
+                onChange={(val) => setForm((prev) => ({ ...prev, status: val }))}
+              />
             </div>
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-3 border-t border-[#E5E7EB] pt-4">
-          <button
-            type="button"
-            onClick={onClose}
-            className="mm-settings-card mm-settings-text cursor-pointer rounded-xl border border-[#D1D5DB] bg-white px-4 py-2 text-sm font-bold text-[#0F1115] hover:bg-[#F3F4F6]"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            className="cursor-pointer rounded-xl bg-[#FACC15] px-5 py-2 text-sm font-bold text-[#0F1115] ring-1 ring-black/15 transition-all hover:-translate-y-0.5 hover:bg-[#FDE047] active:scale-[0.98]"
-          >
-            Create Project
-          </button>
+        {/* Clean footer */}
+        <div className="mm-surface-muted flex flex-wrap items-center justify-between gap-3 border-t border-[#E2DCD0] bg-[#EFEAE0]/60 px-6 py-4 sm:px-7">
+          <span className="mm-surface-subtext text-xs font-semibold text-[#5C5850]">
+            Saved locally in your browser preview
+          </span>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="mm-surface-card mm-surface-text cursor-pointer rounded-xl border border-[#D6CFC0] bg-[#FCFBF7] px-4 py-2 text-sm font-bold text-[#161513] transition-colors hover:bg-[#EAE4D7]"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="cursor-pointer rounded-xl bg-[#FACC15] px-5 py-2 text-sm font-extrabold text-[#161513] ring-1 ring-[#161513]/20 transition-all hover:-translate-y-0.5 hover:bg-[#FDE047] active:scale-[0.98]"
+            >
+              Create Project
+            </button>
+          </div>
         </div>
       </form>
     </dialog>

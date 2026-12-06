@@ -174,12 +174,12 @@ export default function ExploreProjects() {
   return (
     <div className="space-y-6 pb-10">
       {/* Page Header */}
-      <header className="animate-enter flex flex-col justify-between gap-4 border-b border-[#E5E7EB] pb-5 sm:flex-row sm:items-end">
+      <header className="animate-enter flex flex-col justify-between gap-4 border-b border-[#E2DCD0] pb-5 sm:flex-row sm:items-end">
         <div>
-          <h1 className="font-display mm-surface-text text-2xl font-bold tracking-tight text-[#0F1115] sm:text-3xl">
+          <h1 className="font-display mm-surface-text text-2xl font-extrabold tracking-tight text-[#161513] sm:text-3xl">
             Explore Projects
           </h1>
-          <p className="mm-surface-subtext mt-1 max-w-2xl text-sm font-medium text-[#4B5563] sm:text-base">
+          <p className="mm-surface-subtext mt-1 max-w-2xl text-sm font-semibold text-[#4B4842] sm:text-base">
             Discover interesting projects, find opportunities and connect with
             students who share your interests.
           </p>
@@ -188,7 +188,7 @@ export default function ExploreProjects() {
         <button
           type="button"
           onClick={() => setIsCreateOpen(true)}
-          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 self-start rounded-xl bg-[#FACC15] px-5 py-2.5 text-sm font-bold text-[#0F1115] ring-1 ring-black/15 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#FDE047] active:scale-[0.98] sm:self-auto"
+          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 self-start rounded-xl bg-[#FACC15] px-5 py-2.5 text-sm font-extrabold text-[#161513] ring-1 ring-[#161513]/15 transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#FDE047] active:scale-[0.98] sm:self-auto"
         >
           <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden="true">
             <path
@@ -225,29 +225,29 @@ export default function ExploreProjects() {
           ))}
         </div>
       ) : (
-        <div className="mm-surface-card rounded-xl border border-[#E5E7EB] bg-white p-10 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FEF9C3] text-[#0F1115]">
+        <div className="mm-surface-card animate-panel rounded-2xl border border-[#E2DCD0] bg-[#FCFBF7] p-10 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FEF3C7] text-[#161513]">
             <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
-              <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.8" />
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
               <path
                 d="M16 16L20 20"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="2"
                 strokeLinecap="round"
               />
             </svg>
           </div>
-          <h2 className="font-display mm-surface-text mt-4 text-lg font-bold text-[#0F1115]">
+          <h2 className="font-display mm-surface-text mt-4 text-lg font-extrabold text-[#161513]">
             No matching projects found
           </h2>
-          <p className="mm-surface-subtext mx-auto mt-1.5 max-w-md text-sm font-medium text-[#4B5563]">
+          <p className="mm-surface-subtext mx-auto mt-1.5 max-w-md text-sm font-semibold text-[#4B4842]">
             Try adjusting your search keywords or clearing one of your active
             filters to see more student projects.
           </p>
           <button
             type="button"
             onClick={handleClearAll}
-            className="mt-5 cursor-pointer rounded-xl bg-[#FACC15] px-5 py-2 text-sm font-bold text-[#0F1115] ring-1 ring-black/15 hover:bg-[#FDE047]"
+            className="mt-5 cursor-pointer rounded-xl bg-[#FACC15] px-5 py-2 text-sm font-extrabold text-[#161513] ring-1 ring-[#161513]/15 transition-all hover:-translate-y-0.5 hover:bg-[#FDE047]"
           >
             Clear All Filters
           </button>
