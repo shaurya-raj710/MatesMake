@@ -1,9 +1,155 @@
 @import "tailwindcss";
 
-/* Bricolage Grotesque for crisp editorial headings; Manrope for thick, readable UI & numbers */
+/* Bricolage Grotesque for crisp editorial headings; Manrope & Plus Jakarta Sans for readable UI */
 @theme {
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-display: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
+}
+
+:root {
+  --mm-accent: #facc15;
+  --mm-accent-soft: #fef9c3;
+  --mm-accent-ink: #0f1115;
+  --mm-app-bg: #f7f8fa;
+  --mm-surface: #ffffff;
+  --mm-surface-muted: #f3f4f6;
+  --mm-border: #e5e7eb;
+  --mm-text: #0f1115;
+  --mm-text-muted: #4b5563;
+}
+
+/* Accent options controlled from Settings -> Appearance */
+html[data-accent="yellow"] {
+  --mm-accent: #facc15;
+  --mm-accent-soft: #fef9c3;
+  --mm-accent-ink: #0f1115;
+}
+
+html[data-accent="blue"] {
+  --mm-accent: #2563eb;
+  --mm-accent-soft: #dbeafe;
+  --mm-accent-ink: #ffffff;
+}
+
+html[data-accent="black"] {
+  --mm-accent: #0f1115;
+  --mm-accent-soft: #e5e7eb;
+  --mm-accent-ink: #ffffff;
+}
+
+/* Font switching controlled from Settings -> Appearance */
+html[data-font="jakarta"] {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Font size & Accessibility larger text controlled from Settings */
+html[data-text-size="small"] {
+  font-size: 14.5px;
+}
+html[data-text-size="medium"] {
+  font-size: 16px;
+}
+html[data-text-size="large"] {
+  font-size: 17.5px;
+}
+html[data-larger-text="true"][data-text-size="small"] {
+  font-size: 16.5px;
+}
+html[data-larger-text="true"][data-text-size="medium"] {
+  font-size: 18px;
+}
+html[data-larger-text="true"][data-text-size="large"] {
+  font-size: 19.5px;
+}
+
+/* Dark theme overrides for the application workspace */
+html[data-theme="dark"] {
+  --mm-app-bg: #0c0d10;
+  --mm-surface: #15171c;
+  --mm-surface-muted: #1e2128;
+  --mm-border: #2a2e38;
+  --mm-text: #f9fafb;
+  --mm-text-muted: #cbd5e1;
+  background-color: #0c0d10;
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .mm-app-shell {
+  background-color: #0c0d10;
+  color: #f9fafb;
+}
+
+html[data-theme="dark"] .mm-app-shell aside,
+html[data-theme="dark"] .mm-app-shell header,
+html[data-theme="dark"] .mm-settings-card {
+  background-color: #15171c !important;
+  border-color: #2a2e38 !important;
+  color: #f9fafb !important;
+}
+
+html[data-theme="dark"] .mm-app-shell aside nav a[aria-current="page"] {
+  background-color: var(--mm-accent);
+  color: var(--mm-accent-ink);
+}
+
+html[data-theme="dark"] .mm-app-shell aside nav a:not([aria-current="page"]),
+html[data-theme="dark"] .mm-app-shell aside a[href="/"] {
+  color: #cbd5e1;
+}
+
+html[data-theme="dark"] .mm-app-shell aside nav a:not([aria-current="page"]):hover,
+html[data-theme="dark"] .mm-app-shell aside a[href="/"]:hover,
+html[data-theme="dark"] .mm-app-shell aside[aria-label="Settings sections"] button:not([aria-current="page"]):hover {
+  background-color: #1e2128 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .mm-settings-muted {
+  background-color: #1e2128 !important;
+  border-color: #2a2e38 !important;
+  color: #f9fafb !important;
+}
+
+html[data-theme="dark"] .mm-settings-text {
+  color: #f9fafb !important;
+}
+
+html[data-theme="dark"] .mm-settings-subtext {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .mm-app-shell input,
+html[data-theme="dark"] .mm-app-shell select,
+html[data-theme="dark"] .mm-app-shell textarea {
+  background-color: #1e2128 !important;
+  border-color: #343946 !important;
+  color: #f9fafb !important;
+}
+
+/* High contrast mode */
+html[data-high-contrast="true"] .mm-settings-card,
+html[data-high-contrast="true"] .mm-settings-muted {
+  border-width: 2px !important;
+  border-color: currentColor !important;
+}
+
+/* Clear focus indicators toggle */
+html[data-focus-ring="true"] a:focus-visible,
+html[data-focus-ring="true"] button:focus-visible,
+html[data-focus-ring="true"] input:focus-visible,
+html[data-focus-ring="true"] select:focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 3px !important;
+}
+
+/* Reduce animations toggle */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
 }
 
 @layer base {
@@ -23,14 +169,12 @@
     font-weight: 700;
   }
 
-  /* Respect users who prefer minimal motion */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
   }
 
-  /* Offset anchor jumps so sticky navbar does not cover section headings */
   section[id] {
     scroll-margin-top: 5rem;
   }
@@ -41,7 +185,6 @@
     outline-offset: 3px;
   }
 
-  /* Contain scroll inside native modal dialogs */
   dialog:modal {
     overscroll-behavior: contain;
   }
@@ -54,7 +197,6 @@
   }
 }
 
-/* Crisp, snappy entrance motions (compositor-only opacity + transform) */
 @keyframes fadeUpIn {
   from {
     opacity: 0;
@@ -77,7 +219,6 @@
   }
 }
 
-/* Default to visible; enable animations only when reduced motion is not requested */
 .animate-enter,
 .animate-pop {
   opacity: 1;

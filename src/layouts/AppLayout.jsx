@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import Sidebar from './Sidebar'
-import StudentAvatar from '../components/StudentAvatar'
+import { IllustratedAvatar } from '../components/settings/AvatarSelector'
+import { useSettings } from '../context/useSettings'
+import { avatarCollection } from '../data/settingsData'
 import { currentStudent } from '../data/students'
 
 // Maps each route path to a friendly page title for the top bar
@@ -29,10 +31,15 @@ function getPageTitle(pathname) {
 
 export default function AppLayout() {
   const location = useLocation()
+  const { settings } = useSettings()
   const [openPathname, setOpenPathname] = useState(null)
   const [previewNotice, setPreviewNotice] = useState('')
   const isSidebarOpen = openPathname === location.pathname
   const pageTitle = getPageTitle(location.pathname)
+  const activeAvatar =
+    avatarCollection.find(
+      (item) => item.id === settings.identity.selectedAvatarId
+    ) || avatarCollection[0]
 
   // Lock background scroll and listen for Escape while mobile drawer is open
   useEffect(() => {
@@ -61,7 +68,7 @@ export default function AppLayout() {
   }, [previewNotice])
 
   return (
-    <div className="flex min-h-dvh bg-[#F7F8FA] text-[#0F1115]">
+    <div className="mm-app-shell flex min-h-dvh bg-[#F7F8FA] text-[#0F1115]">
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => setOpenPathname(null)}
@@ -82,7 +89,7 @@ export default function AppLayout() {
                 type="button"
                 onClick={() => setOpenPathname(location.pathname)}
                 aria-label="Open navigation menu"
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#0F1115] transition-colors hover:bg-[#F1F3F6] lg:hidden"
+                className="mm-settings-card flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#0F1115] transition-colors hover:bg-[#F1F3F6] lg:hidden"
               >
                 <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
                   <path
@@ -95,10 +102,10 @@ export default function AppLayout() {
               </button>
 
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">
+                <p className="mm-settings-subtext text-[11px] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">
                   MakeMates / {pageTitle}
                 </p>
-                <h1 className="font-display text-lg font-semibold tracking-tight text-[#0F1115] sm:text-xl">
+                <h1 className="font-display mm-settings-text text-lg font-semibold tracking-tight text-[#0F1115] sm:text-xl">
                   {pageTitle}
                 </h1>
               </div>
@@ -107,7 +114,7 @@ export default function AppLayout() {
             {/* Right: visual search bar, notification button, student profile */}
             <div className="flex items-center gap-2.5 sm:gap-3">
               {/* Visual-only search field */}
-              <div className="hidden items-center gap-2 rounded-xl border border-[#E4E7EC] bg-[#F7F8FA] px-3.5 py-2 transition-colors focus-within:border-[#2563EB] focus-within:bg-white md:flex">
+              <div className="mm-settings-muted hidden items-center gap-2 rounded-xl border border-[#E4E7EC] bg-[#F7F8FA] px-3.5 py-2 transition-colors focus-within:border-[#2563EB] focus-within:bg-white md:flex">
                 <svg
                   viewBox="0 0 20 20"
                   fill="none"
@@ -139,7 +146,7 @@ export default function AppLayout() {
                   )
                 }
                 aria-label="Notifications"
-                className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#0F1115] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1]"
+                className="mm-settings-card relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#0F1115] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1]"
               >
                 <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
                   <path
@@ -158,17 +165,25 @@ export default function AppLayout() {
                 <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-[#E62E2D] ring-2 ring-white" />
               </button>
 
-              {/* Student profile chip */}
+              {/* Student profile chip syncing with Settings avatar or uploaded picture */}
               <Link
                 to="/app/profile"
-                className="flex items-center gap-2.5 rounded-xl border border-[#E4E7EC] bg-white p-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1] sm:pr-3"
+                className="mm-settings-card flex items-center gap-2.5 rounded-xl border border-[#E4E7EC] bg-white p-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1] sm:pr-3"
               >
-                <StudentAvatar variant={currentStudent.avatarVariant} size="sm" />
+                {settings.identity.profilePicture ? (
+                  <img
+                    src={settings.identity.profilePicture}
+                    alt={settings.account.fullName}
+                    className="h-9 w-9 rounded-xl border border-[#E5E7EB] object-cover"
+                  />
+                ) : (
+                  <IllustratedAvatar avatar={activeAvatar} size="sm" />
+                )}
                 <div className="hidden text-left sm:block">
-                  <p className="text-xs font-semibold text-[#0F1115]">
-                    {currentStudent.name}
+                  <p className="mm-settings-text text-xs font-semibold text-[#0F1115]">
+                    {settings.account.fullName}
                   </p>
-                  <p className="text-[11px] text-[#6B7280]">
+                  <p className="mm-settings-subtext text-[11px] text-[#6B7280]">
                     {currentStudent.program}
                   </p>
                 </div>

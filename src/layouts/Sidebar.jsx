@@ -140,7 +140,7 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
             <Link
               to="/app/dashboard"
               onClick={onClose}
-              className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#0F1115]"
+              className="font-display mm-settings-text flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#0F1115]"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-white">
                 <svg
