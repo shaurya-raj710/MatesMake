@@ -2,21 +2,31 @@ import { useEffect, useState } from 'react'
 
 // Reusable navigation links so desktop and mobile menus stay in sync
 const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'How It Works', href: '#how-it-works' },
-  { label: 'Explore Projects', href: '#projects' },
-  { label: 'About', href: '#about' },
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'how-it-works', label: 'How It Works', href: '#how-it-works' },
+  { id: 'projects', label: 'Explore Projects', href: '#projects' },
+  { id: 'about', label: 'About', href: '#about' },
 ]
 
 export default function Navbar({ onPreviewNotice }) {
-  // Controls whether the mobile dropdown menu is open or closed
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
 
-  // Add a subtle shadow once the page scrolls down
+  // Track page scroll for header shadow and highlight the currently visible section
   useEffect(() => {
     function handleScroll() {
       setIsScrolled(window.scrollY > 10)
+
+      let currentId = 'home'
+      for (const link of navLinks) {
+        const sectionEl = document.getElementById(link.id)
+        if (sectionEl && sectionEl.getBoundingClientRect().top <= 140) {
+          currentId = link.id
+        }
+      }
+
+      setActiveSection(currentId)
     }
 
     handleScroll()
@@ -48,8 +58,11 @@ export default function Navbar({ onPreviewNotice }) {
     }
   }, [isMenuOpen])
 
-  function handleLinkClick() {
+  function handleLinkClick(sectionId) {
     setIsMenuOpen(false)
+    if (sectionId) {
+      setActiveSection(sectionId)
+    }
   }
 
   function handleAuthClick(actionName) {
@@ -69,6 +82,7 @@ export default function Navbar({ onPreviewNotice }) {
         {/* Brand logo and name */}
         <a
           href="#home"
+          onClick={() => handleLinkClick('home')}
           className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#111111]"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F3EFF] text-white transition-transform duration-200 hover:scale-105">
@@ -91,17 +105,26 @@ export default function Navbar({ onPreviewNotice }) {
           <span>MakeMates</span>
         </a>
 
-        {/* Desktop navigation links */}
+        {/* Desktop navigation links — only the single active link gets a pill background */}
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-[#4A4A46] transition-colors hover:bg-black/5 hover:text-[#111111]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isCurrent = activeSection === link.id
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => handleLinkClick(link.id)}
+                aria-current={isCurrent ? 'location' : undefined}
+                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                  isCurrent
+                    ? 'bg-black/8 text-[#111111]'
+                    : 'text-[#5C5C59] hover:text-[#111111]'
+                }`}
+              >
+                {link.label}
+              </a>
+            )
+          })}
         </nav>
 
         {/* Desktop action buttons */}
@@ -109,14 +132,14 @@ export default function Navbar({ onPreviewNotice }) {
           <button
             type="button"
             onClick={() => handleAuthClick('Login')}
-            className="cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-[#111111] transition-colors hover:bg-black/5"
+            className="cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-[#111111] transition-colors hover:bg-black/5 active:scale-[0.98]"
           >
             Login
           </button>
           <button
             type="button"
             onClick={() => handleAuthClick('Sign Up')}
-            className="cursor-pointer rounded-full bg-[#1F3EFF] px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1631D9]"
+            className="cursor-pointer rounded-full bg-[#1F3EFF] px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1631D9] active:scale-[0.98]"
           >
             Sign Up
           </button>
@@ -129,7 +152,7 @@ export default function Navbar({ onPreviewNotice }) {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-nav-menu"
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-[#111111] transition-colors hover:bg-black/5 md:hidden"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-[#111111] transition-colors hover:bg-black/5 active:scale-95 md:hidden"
         >
           {isMenuOpen ? (
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
@@ -157,32 +180,40 @@ export default function Navbar({ onPreviewNotice }) {
       {isMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="animate-enter border-t border-black/10 bg-[#F4F4F0] px-4 py-4 md:hidden"
+          className="animate-pop border-t border-black/10 bg-[#F4F4F0] px-4 py-4 md:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={handleLinkClick}
-                className="rounded-xl px-3 py-2.5 text-base font-medium text-[#111111] transition-colors hover:bg-black/5"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isCurrent = activeSection === link.id
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => handleLinkClick(link.id)}
+                  aria-current={isCurrent ? 'location' : undefined}
+                  className={`rounded-xl px-3 py-2.5 text-base font-medium transition-colors ${
+                    isCurrent
+                      ? 'bg-black/8 text-[#111111]'
+                      : 'text-[#5C5C59] hover:text-[#111111]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              )
+            })}
           </nav>
           <div className="mt-4 flex flex-col gap-2 border-t border-black/10 pt-4">
             <button
               type="button"
               onClick={() => handleAuthClick('Login')}
-              className="w-full cursor-pointer rounded-full border border-black/15 bg-white px-4 py-2.5 text-sm font-medium text-[#111111]"
+              className="w-full cursor-pointer rounded-full border border-black/15 bg-white px-4 py-2.5 text-sm font-medium text-[#111111] active:scale-[0.98]"
             >
               Login
             </button>
             <button
               type="button"
               onClick={() => handleAuthClick('Sign Up')}
-              className="w-full cursor-pointer rounded-full bg-[#1F3EFF] px-4 py-2.5 text-sm font-medium text-white"
+              className="w-full cursor-pointer rounded-full bg-[#1F3EFF] px-4 py-2.5 text-sm font-medium text-white active:scale-[0.98]"
             >
               Sign Up
             </button>

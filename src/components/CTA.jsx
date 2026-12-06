@@ -26,7 +26,7 @@ export default function CTA({ onPreviewNotice }) {
               <button
                 type="button"
                 onClick={() => onPreviewNotice && onPreviewNotice('Sign Up')}
-                className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-white py-2 pr-2 pl-5 text-sm font-medium text-[#111111] transition-transform duration-200 hover:-translate-y-0.5"
+                className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-white py-2 pr-2 pl-5 text-sm font-medium text-[#111111] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 <span>Join MakeMates</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111111] text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -44,7 +44,7 @@ export default function CTA({ onPreviewNotice }) {
 
               <a
                 href="#projects"
-                className="rounded-full border border-white/35 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="rounded-full border border-white/35 px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 active:scale-[0.98]"
               >
                 Browse Sample Projects
               </a>

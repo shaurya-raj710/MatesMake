@@ -56,7 +56,7 @@ export default function HowItWorks() {
               <div
                 className={
                   step.isFeatured
-                    ? 'flex h-full flex-col justify-between rounded-2xl bg-white p-6 text-[#111111] transition-transform duration-300 hover:-translate-y-1.5 sm:p-7'
+                    ? 'flex h-full flex-col justify-between rounded-2xl bg-white p-6 text-[#111111] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg sm:p-7'
                     : 'flex h-full flex-col justify-between rounded-2xl border border-white/25 bg-white/10 p-6 text-white transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/15 sm:p-7'
                 }
               >
@@ -79,7 +79,7 @@ export default function HowItWorks() {
                   </div>
 
                   <p
-                    className={`font-display mt-5 text-5xl font-semibold tracking-tight sm:text-6xl ${
+                    className={`font-display tabular-nums mt-5 text-5xl font-semibold tracking-tight sm:text-6xl ${
                       step.isFeatured ? 'text-[#1F3EFF]' : 'text-white'
                     }`}
                   >

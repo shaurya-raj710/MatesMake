@@ -58,16 +58,16 @@ export default function WhyMakeMates() {
                 collaboration approachable and fun from semester one.
               </p>
 
-              {/* Editorial contrast card */}
-              <div className="mt-8 rounded-3xl border border-black/10 bg-white p-6 transition-transform duration-300 hover:-translate-y-1">
-                <div className="rounded-2xl bg-[#F4F4F0] p-5">
-                  <p className="text-[11px] font-semibold tracking-[0.08em] text-[#1F3EFF] uppercase">
+              {/* Editorial contrast card with warm orange match highlight */}
+              <div className="mt-8 rounded-3xl border border-black/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-sm">
+                <div className="rounded-2xl bg-[#FF6B2C] p-5 text-white">
+                  <p className="text-[11px] font-semibold tracking-[0.08em] text-white/90 uppercase">
                     Friendly Match Check
                   </p>
-                  <p className="font-display mt-2 text-lg font-semibold text-[#111111]">
+                  <p className="font-display mt-2 text-lg font-semibold text-white">
                     Skills + Curiosity + Vibe
                   </p>
-                  <p className="mt-1.5 text-sm text-[#5C5C59]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/95">
                     Every connection starts with what you enjoy, what you want
                     to explore, and mates who are excited to learn with you.
                   </p>
@@ -75,7 +75,7 @@ export default function WhyMakeMates() {
 
                 <a
                   href="#how-it-works"
-                  className="group mt-5 inline-flex items-center gap-3 rounded-full bg-[#111111] py-2 pr-2 pl-5 text-sm font-medium text-white transition-colors hover:bg-[#1F3EFF]"
+                  className="group mt-5 inline-flex items-center gap-3 rounded-full bg-[#111111] py-2 pr-2 pl-5 text-sm font-medium text-white transition-all duration-200 hover:bg-[#1F3EFF] active:scale-[0.98]"
                 >
                   <span>See how matching works</span>
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -94,12 +94,12 @@ export default function WhyMakeMates() {
             </Reveal>
           </div>
 
-          {/* Right column: four structured reasons with hairline dividers */}
+          {/* Right column: four structured reasons with clean numbers and hover rows */}
           <div className="divide-y divide-black/10 border-y border-black/10 lg:col-span-7">
             {benefits.map((item, index) => (
               <Reveal key={item.number} delayMs={index * 70}>
-                <div className="flex flex-col gap-3 py-7 transition-colors duration-200 hover:bg-white/50 sm:flex-row sm:items-start sm:gap-8 sm:px-3">
-                  <span className="font-display shrink-0 text-xs font-semibold tracking-wide text-[#1F3EFF] sm:pt-1.5">
+                <div className="group -mx-3 flex flex-col gap-3 rounded-2xl px-3 py-7 transition-colors duration-200 hover:bg-white/80 sm:flex-row sm:items-start sm:gap-8">
+                  <span className="font-display tabular-nums shrink-0 text-base font-semibold text-[#1F3EFF] transition-transform duration-200 group-hover:translate-x-0.5 sm:pt-1">
                     ({item.number})
                   </span>
                   <div>
@@ -121,7 +121,7 @@ export default function WhyMakeMates() {
           <div className="mt-14 grid grid-cols-2 gap-6 border-t border-black/10 pt-10 sm:grid-cols-4">
             {highlights.map((stat) => (
               <div key={stat.label}>
-                <p className="font-display text-3xl font-semibold tracking-tight text-[#111111] sm:text-4xl">
+                <p className="font-display tabular-nums text-3xl font-semibold tracking-tight text-[#111111] sm:text-4xl">
                   {stat.value}
                   {stat.accent && (
                     <span className="text-[#1F3EFF]">{stat.accent}</span>

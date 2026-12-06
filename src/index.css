@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* Register custom fonts: DM Sans for friendly UI copy, Space Grotesk for bold headings */
+/* Outfit for clean, rounded headings and numbers; DM Sans for friendly UI copy */
 @theme {
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
+  --font-display: "Outfit", "DM Sans", system-ui, sans-serif;
 }
 
 @layer base {
@@ -41,7 +41,7 @@
   }
 }
 
-/* Gentle entrance animation for hero elements and popups (compositor-friendly) */
+/* Smooth entrance motion (compositor-only opacity + transform) */
 @keyframes fadeUpIn {
   from {
     opacity: 0;
@@ -53,14 +53,31 @@
   }
 }
 
-/* Default to visible; animate only when user has not opted into reduced motion */
-.animate-enter {
+/* Soft pop-in motion for interactive elements and cards */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Default to visible; enable animations only when reduced motion is not requested */
+.animate-enter,
+.animate-pop {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .animate-enter {
     animation: fadeUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-pop {
+    animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .animate-delay-1 {
