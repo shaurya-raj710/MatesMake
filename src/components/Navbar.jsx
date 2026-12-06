@@ -74,7 +74,7 @@ export default function Navbar({ onPreviewNotice }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-black/10 bg-[#F4F4F0]/90 backdrop-blur-md transition-shadow duration-200 ${
+      className={`sticky top-0 z-40 border-b border-[#E4E7EC] bg-white/92 backdrop-blur-md transition-shadow duration-200 ${
         isScrolled ? 'shadow-xs' : ''
       }`}
     >
@@ -83,9 +83,9 @@ export default function Navbar({ onPreviewNotice }) {
         <a
           href="#home"
           onClick={() => handleLinkClick('home')}
-          className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#111111]"
+          className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#0F1115]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F3EFF] text-white transition-transform duration-200 hover:scale-105">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-white transition-transform duration-200 hover:scale-105">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -117,8 +117,8 @@ export default function Navbar({ onPreviewNotice }) {
                 aria-current={isCurrent ? 'location' : undefined}
                 className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
                   isCurrent
-                    ? 'bg-black/8 text-[#111111]'
-                    : 'text-[#5C5C59] hover:text-[#111111]'
+                    ? 'bg-[#F1F3F6] text-[#0F1115]'
+                    : 'text-[#4B5563] hover:text-[#0F1115]'
                 }`}
               >
                 {link.label}
@@ -132,14 +132,14 @@ export default function Navbar({ onPreviewNotice }) {
           <button
             type="button"
             onClick={() => handleAuthClick('Login')}
-            className="cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-[#111111] transition-colors hover:bg-black/5 active:scale-[0.98]"
+            className="cursor-pointer rounded-full px-4 py-2 text-sm font-medium text-[#0F1115] transition-colors hover:bg-[#F1F3F6] active:scale-[0.98]"
           >
             Login
           </button>
           <button
             type="button"
             onClick={() => handleAuthClick('Sign Up')}
-            className="cursor-pointer rounded-full bg-[#1F3EFF] px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1631D9] active:scale-[0.98]"
+            className="cursor-pointer rounded-full bg-[#2563EB] px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.98]"
           >
             Sign Up
           </button>
@@ -152,7 +152,7 @@ export default function Navbar({ onPreviewNotice }) {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-nav-menu"
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white text-[#111111] transition-colors hover:bg-black/5 active:scale-95 md:hidden"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E4E7EC] bg-white text-[#0F1115] transition-colors hover:bg-[#F1F3F6] active:scale-95 md:hidden"
         >
           {isMenuOpen ? (
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
@@ -180,7 +180,7 @@ export default function Navbar({ onPreviewNotice }) {
       {isMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="animate-pop border-t border-black/10 bg-[#F4F4F0] px-4 py-4 md:hidden"
+          className="animate-pop border-t border-[#E4E7EC] bg-white px-4 py-4 md:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {navLinks.map((link) => {
@@ -193,8 +193,8 @@ export default function Navbar({ onPreviewNotice }) {
                   aria-current={isCurrent ? 'location' : undefined}
                   className={`rounded-xl px-3 py-2.5 text-base font-medium transition-colors ${
                     isCurrent
-                      ? 'bg-black/8 text-[#111111]'
-                      : 'text-[#5C5C59] hover:text-[#111111]'
+                      ? 'bg-[#F1F3F6] text-[#0F1115]'
+                      : 'text-[#4B5563] hover:text-[#0F1115]'
                   }`}
                 >
                   {link.label}
@@ -202,18 +202,18 @@ export default function Navbar({ onPreviewNotice }) {
               )
             })}
           </nav>
-          <div className="mt-4 flex flex-col gap-2 border-t border-black/10 pt-4">
+          <div className="mt-4 flex flex-col gap-2 border-t border-[#E4E7EC] pt-4">
             <button
               type="button"
               onClick={() => handleAuthClick('Login')}
-              className="w-full cursor-pointer rounded-full border border-black/15 bg-white px-4 py-2.5 text-sm font-medium text-[#111111] active:scale-[0.98]"
+              className="w-full cursor-pointer rounded-full border border-[#E4E7EC] bg-white px-4 py-2.5 text-sm font-medium text-[#0F1115] active:scale-[0.98]"
             >
               Login
             </button>
             <button
               type="button"
               onClick={() => handleAuthClick('Sign Up')}
-              className="w-full cursor-pointer rounded-full bg-[#1F3EFF] px-4 py-2.5 text-sm font-medium text-white active:scale-[0.98]"
+              className="w-full cursor-pointer rounded-full bg-[#2563EB] px-4 py-2.5 text-sm font-medium text-white active:scale-[0.98]"
             >
               Sign Up
             </button>

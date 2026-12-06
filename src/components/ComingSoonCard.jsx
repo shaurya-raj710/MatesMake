@@ -8,16 +8,16 @@ export default function ComingSoonCard({
   children,
 }) {
   return (
-    <div className="animate-enter rounded-3xl border border-black/6 bg-white p-6 shadow-2xs sm:p-10">
-      <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF1E8] px-3 py-1 text-xs font-semibold text-[#D9531E]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B2C]" />
+    <div className="animate-enter rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-10">
+      <span className="inline-flex items-center gap-2 rounded-full bg-[#FEF2F2] px-3 py-1 text-xs font-semibold text-[#E62E2D]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#E62E2D]" />
         {badge}
       </span>
 
-      <h2 className="font-display mt-4 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
+      <h2 className="font-display mt-4 text-2xl font-semibold tracking-tight text-[#0F1115] sm:text-3xl">
         {title}
       </h2>
-      <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#5C5C59] sm:text-base">
+      <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
         {description}
       </p>
 
@@ -26,7 +26,7 @@ export default function ComingSoonCard({
       <div className="mt-8">
         <Link
           to="/app/dashboard"
-          className="inline-flex items-center gap-2 rounded-full bg-[#232321] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1F3EFF]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#0F1115] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2563EB]"
         >
           <span>Back to Dashboard</span>
         </Link>

@@ -124,13 +124,13 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
         <div
           aria-hidden="true"
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] lg:hidden"
+          className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px] lg:hidden"
         />
       )}
 
       <aside
         aria-label="Application navigation"
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-black/8 bg-white px-4 py-6 transition-transform duration-300 ease-out lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-[#E4E7EC] bg-white px-4 py-6 transition-transform duration-300 ease-out lg:static lg:translate-x-0 ${
           isOpen ? 'translate-x-0 shadow-xl lg:shadow-none' : '-translate-x-full'
         }`}
       >
@@ -140,9 +140,9 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
             <Link
               to="/app/dashboard"
               onClick={onClose}
-              className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#111111]"
+              className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#0F1115]"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1F3EFF] text-white shadow-xs">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-white">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -167,7 +167,7 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
               type="button"
               onClick={onClose}
               aria-label="Close sidebar"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#5C5C59] hover:bg-black/5 hover:text-[#111111] lg:hidden"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#4B5563] hover:bg-[#F1F3F6] hover:text-[#0F1115] lg:hidden"
             >
               <svg viewBox="0 0 20 20" fill="none" className="h-5 w-5" aria-hidden="true">
                 <path
@@ -181,7 +181,7 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
           </div>
 
           {/* Primary sidebar links */}
-          <nav className="mt-8 space-y-1.5">
+          <nav className="mt-8 space-y-1">
             {sidebarItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -190,8 +190,8 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-[#232321] text-white shadow-xs'
-                      : 'text-[#5C5C59] hover:bg-[#F5F3EE] hover:text-[#111111]'
+                      ? 'bg-[#0F1115] text-white'
+                      : 'text-[#4B5563] hover:bg-[#F1F3F6] hover:text-[#0F1115]'
                   }`
                 }
               >
@@ -203,10 +203,10 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
         </div>
 
         {/* Bottom area: link back to landing page + visual logout button */}
-        <div className="space-y-2 border-t border-black/8 pt-4">
+        <div className="space-y-1.5 border-t border-[#E4E7EC] pt-4">
           <Link
             to="/"
-            className="flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium text-[#5C5C59] transition-colors hover:bg-[#F5F3EE] hover:text-[#111111]"
+            className="flex items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium text-[#4B5563] transition-colors hover:bg-[#F1F3F6] hover:text-[#0F1115]"
           >
             <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden="true">
               <path
@@ -223,7 +223,7 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
           <button
             type="button"
             onClick={onLogoutClick}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#5C5C59] transition-colors hover:bg-[#FFF1E8] hover:text-[#D9531E]"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#4B5563] transition-colors hover:bg-[#FEF2F2] hover:text-[#E62E2D]"
           >
             <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
               <path

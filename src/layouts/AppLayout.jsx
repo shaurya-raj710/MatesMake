@@ -28,21 +28,30 @@ function getPageTitle(pathname) {
 }
 
 export default function AppLayout() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const [previewNotice, setPreviewNotice] = useState('')
   const location = useLocation()
+  const [openPathname, setOpenPathname] = useState(null)
+  const [previewNotice, setPreviewNotice] = useState('')
+  const isSidebarOpen = openPathname === location.pathname
   const pageTitle = getPageTitle(location.pathname)
 
-  // Close drawer with Escape and automatically clear preview notices
+  // Lock background scroll and listen for Escape while mobile drawer is open
   useEffect(() => {
     if (!isSidebarOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        setIsSidebarOpen(false)
+        setOpenPathname(null)
       }
     }
+
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [isSidebarOpen])
 
   useEffect(() => {
@@ -52,10 +61,10 @@ export default function AppLayout() {
   }, [previewNotice])
 
   return (
-    <div className="flex min-h-dvh bg-[#FAF8F4] text-[#111111]">
+    <div className="flex min-h-dvh bg-[#F7F8FA] text-[#0F1115]">
       <Sidebar
         isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
+        onClose={() => setOpenPathname(null)}
         onLogoutClick={() =>
           setPreviewNotice(
             'Logout is visual only in v0.2 — authentication will arrive in a later milestone.'
@@ -65,15 +74,15 @@ export default function AppLayout() {
 
       {/* Right workspace: Top navigation bar + route content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-black/8 bg-[#FAF8F4]/90 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-[#E4E7EC] bg-white/92 backdrop-blur-md">
           <div className="flex items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
             {/* Left: mobile menu toggle + breadcrumb / page title */}
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setIsSidebarOpen(true)}
+                onClick={() => setOpenPathname(location.pathname)}
                 aria-label="Open navigation menu"
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-white text-[#111111] transition-colors hover:bg-black/5 lg:hidden"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#0F1115] transition-colors hover:bg-[#F1F3F6] lg:hidden"
               >
                 <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
                   <path
@@ -86,10 +95,10 @@ export default function AppLayout() {
               </button>
 
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.06em] text-[#7A7770] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">
                   MakeMates / {pageTitle}
                 </p>
-                <h1 className="font-display text-lg font-semibold tracking-tight text-[#111111] sm:text-xl">
+                <h1 className="font-display text-lg font-semibold tracking-tight text-[#0F1115] sm:text-xl">
                   {pageTitle}
                 </h1>
               </div>
@@ -98,11 +107,11 @@ export default function AppLayout() {
             {/* Right: visual search bar, notification button, student profile */}
             <div className="flex items-center gap-2.5 sm:gap-3">
               {/* Visual-only search field */}
-              <div className="hidden items-center gap-2 rounded-xl border border-black/8 bg-white px-3.5 py-2 shadow-2xs md:flex">
+              <div className="hidden items-center gap-2 rounded-xl border border-[#E4E7EC] bg-[#F7F8FA] px-3.5 py-2 transition-colors focus-within:border-[#2563EB] focus-within:bg-white md:flex">
                 <svg
                   viewBox="0 0 20 20"
                   fill="none"
-                  className="h-4 w-4 text-[#7A7770]"
+                  className="h-4 w-4 text-[#6B7280]"
                   aria-hidden="true"
                 >
                   <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.7" />
@@ -117,11 +126,11 @@ export default function AppLayout() {
                   type="search"
                   placeholder="Search projects or skills..."
                   aria-label="Search projects or skills (visual preview)"
-                  className="w-44 bg-transparent text-xs text-[#111111] placeholder:text-[#8E8A82] focus:outline-none lg:w-56"
+                  className="w-44 bg-transparent text-xs text-[#0F1115] placeholder:text-[#6B7280] focus:outline-none lg:w-52"
                 />
               </div>
 
-              {/* Visual-only notification icon */}
+              {/* Visual-only notification icon with crisp bright-red dot */}
               <button
                 type="button"
                 onClick={() =>
@@ -130,7 +139,7 @@ export default function AppLayout() {
                   )
                 }
                 aria-label="Notifications"
-                className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-black/8 bg-white text-[#111111] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-black/15"
+                className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E4E7EC] bg-white text-[#0F1115] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1]"
               >
                 <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
                   <path
@@ -146,20 +155,20 @@ export default function AppLayout() {
                     strokeLinecap="round"
                   />
                 </svg>
-                <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#FF6B2C]" />
+                <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-[#E62E2D] ring-2 ring-white" />
               </button>
 
               {/* Student profile chip */}
               <Link
                 to="/app/profile"
-                className="flex items-center gap-2.5 rounded-xl border border-black/8 bg-white p-1 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-black/15 sm:pr-3"
+                className="flex items-center gap-2.5 rounded-xl border border-[#E4E7EC] bg-white p-1 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1] sm:pr-3"
               >
                 <StudentAvatar variant={currentStudent.avatarVariant} size="sm" />
                 <div className="hidden text-left sm:block">
-                  <p className="text-xs font-semibold text-[#111111]">
+                  <p className="text-xs font-semibold text-[#0F1115]">
                     {currentStudent.name}
                   </p>
-                  <p className="text-[11px] text-[#7A7770]">
+                  <p className="text-[11px] text-[#6B7280]">
                     {currentStudent.program}
                   </p>
                 </div>
@@ -181,7 +190,7 @@ export default function AppLayout() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-pop fixed right-4 bottom-4 z-50 flex max-w-sm items-center justify-between gap-3 rounded-2xl bg-[#232321] px-4 py-3 text-xs text-white shadow-lg"
+          className="animate-pop fixed right-4 bottom-4 z-50 flex max-w-sm items-center justify-between gap-3 rounded-2xl bg-[#0F1115] px-4 py-3 text-xs text-white shadow-lg"
         >
           <span>{previewNotice}</span>
           <button

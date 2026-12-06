@@ -1,37 +1,41 @@
-// Hand-crafted flat pastel vector portraits inspired by modern editorial student illustrations
+// Flat-vector student portraits strictly aligned to Blue, Bright Red, Black, and White
 
 const avatarThemes = {
   aditi: {
-    bg: '#E8E4FC',
-    shirt: '#6C63FF',
-    skin: '#F7C9B0',
-    hair: '#2E2740',
-    cheek: '#F29B9B',
+    bg: '#EFF6FF',
+    shirt: '#2563EB',
+    skin: '#F3C5A8',
+    hair: '#0F1115',
+    cheek: '#F2A0A0',
     style: 'wavy',
+    hasGlasses: false,
   },
   arjun: {
-    bg: '#FCE8D5',
-    shirt: '#FF7A45',
-    skin: '#ECC1A1',
-    hair: '#242329',
-    cheek: '#EA947A',
-    style: 'short',
+    bg: '#FEF2F2',
+    shirt: '#E62E2D',
+    skin: '#E6B597',
+    hair: '#0F1115',
+    cheek: '#EA9999',
+    style: 'parted',
+    hasGlasses: true,
   },
   neha: {
-    bg: '#DCF2F8',
-    shirt: '#22B89A',
-    skin: '#F5C4AC',
-    hair: '#3A325C',
-    cheek: '#F0949E',
-    style: 'bob',
+    bg: '#F1F3F6',
+    shirt: '#0F1115',
+    skin: '#F1C2A6',
+    hair: '#1E2229',
+    cheek: '#EF9A9A',
+    style: 'bun',
+    hasGlasses: false,
   },
   rahul: {
-    bg: '#FFE8DA',
-    shirt: '#1F3EFF',
-    skin: '#E6B697',
-    hair: '#1E202B',
-    cheek: '#E58D78',
-    style: 'curly',
+    bg: '#EFF6FF',
+    shirt: '#2563EB',
+    skin: '#E4B192',
+    hair: '#0F1115',
+    cheek: '#EA9999',
+    style: 'textured',
+    hasGlasses: false,
   },
 }
 
@@ -39,7 +43,7 @@ export default function StudentAvatar({ variant = 'rahul', size = 'md' }) {
   const theme = avatarThemes[variant] || avatarThemes.rahul
   const sizeClass =
     size === 'sm'
-      ? 'h-10 w-10 rounded-xl'
+      ? 'h-9 w-9 rounded-xl'
       : size === 'lg'
         ? 'h-16 w-16 rounded-2xl'
         : 'h-14 w-14 rounded-2xl'
@@ -47,87 +51,98 @@ export default function StudentAvatar({ variant = 'rahul', size = 'md' }) {
   return (
     <div
       aria-hidden="true"
-      className={`shrink-0 overflow-hidden border border-black/5 ${sizeClass}`}
+      className={`shrink-0 overflow-hidden border border-[#E4E7EC] ${sizeClass}`}
       style={{ backgroundColor: theme.bg }}
     >
       <svg viewBox="0 0 80 80" fill="none" className="h-full w-full">
-        {/* Soft decorative circle backdrop */}
-        <circle cx="40" cy="42" r="28" fill="#FFFFFF" fillOpacity="0.4" />
+        {/* Soft white backdrop */}
+        <circle cx="40" cy="43" r="27" fill="#FFFFFF" fillOpacity="0.65" />
 
-        {/* Back hair for longer styles */}
+        {/* Back hair / bun */}
         {theme.style === 'wavy' && (
           <path
-            d="M21 39C21 25 29 17 40 17C51 17 59 25 59 39L61 58C55 61 25 61 19 58L21 39Z"
+            d="M21 40C21 25 29 17 40 17C51 17 59 25 59 40L61 59C55 62 25 62 19 59L21 40Z"
             fill={theme.hair}
           />
         )}
-        {theme.style === 'bob' && (
-          <path
-            d="M22 37C22 24 30 17 40 17C50 17 58 24 58 37L59 50C53 53 27 53 21 50L22 37Z"
-            fill={theme.hair}
-          />
+        {theme.style === 'bun' && (
+          <>
+            <circle cx="40" cy="17" r="8.5" fill={theme.hair} />
+            <path
+              d="M23 36C23 24 30 18 40 18C50 18 57 24 57 36L58 49C52 52 28 52 22 49L23 36Z"
+              fill={theme.hair}
+            />
+          </>
         )}
 
-        {/* Shoulders / sweater */}
+        {/* Sweater & collar */}
         <path
-          d="M16 80C17.5 64.5 27.5 58 40 58C52.5 58 62.5 64.5 64 80H16Z"
+          d="M15 80C17 64 27 57.5 40 57.5C53 57.5 63 64 65 80H15Z"
           fill={theme.shirt}
         />
-        {/* Collar detail */}
         <path
-          d="M33 59C35 63.5 45 63.5 47 59"
+          d="M32 58.5C34.5 63.5 45.5 63.5 48 58.5"
           stroke="#FFFFFF"
-          strokeWidth="2.5"
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
 
-        {/* Neck */}
+        {/* Neck & ears */}
         <rect x="35" y="48" width="10" height="12" rx="5" fill={theme.skin} />
-
-        {/* Ears */}
-        <circle cx="26" cy="39" r="3.5" fill={theme.skin} />
-        <circle cx="54" cy="39" r="3.5" fill={theme.skin} />
+        <circle cx="26" cy="39" r="3.4" fill={theme.skin} />
+        <circle cx="54" cy="39" r="3.4" fill={theme.skin} />
 
         {/* Face */}
         <rect x="26.5" y="24" width="27" height="29" rx="13.5" fill={theme.skin} />
 
-        {/* Hair front */}
-        {theme.style === 'short' && (
+        {/* Front hair */}
+        {theme.style === 'textured' && (
           <path
-            d="M26 34C26 24 32 18 40.5 18C49 18 54 24 54 33C51 28 45 26.5 39 27.5C33 28.5 29 30.5 26 34Z"
+            d="M25.5 34C25.5 23.5 31.5 17 40 17C48.5 17 54.5 23.5 54.5 34C52 29 47.5 27 42.5 28C38 29 35 26 30.5 28.5C28 29.8 26.8 31.5 25.5 34Z"
             fill={theme.hair}
           />
         )}
-        {theme.style === 'curly' && (
+        {theme.style === 'parted' && (
           <path
-            d="M25.5 34C25 24 31 17 40 17C49 17 55 24 54.5 34C52 29.5 48 27.5 43.5 28C39.5 28.5 35.5 26.5 31.5 28.5C28.5 30 27 31.5 25.5 34Z"
+            d="M26 34C26 23.5 32 17.5 40.5 17.5C49 17.5 54 23.5 54 33C50.5 27.5 44.5 26 38.5 27.5C33 28.8 29 31 26 34Z"
             fill={theme.hair}
           />
         )}
         {theme.style === 'wavy' && (
           <path
-            d="M26.5 34C27.5 24.5 33 20 40 20C47 20 52.5 24.5 53.5 34C49.5 30 45.5 27.5 40 27.5C34.5 27.5 30.5 30 26.5 34Z"
+            d="M26.5 34C27.5 24 33 19.5 40 19.5C47 19.5 52.5 24 53.5 34C49.5 29.5 45.5 27 40 27C34.5 27 30.5 29.5 26.5 34Z"
             fill={theme.hair}
           />
         )}
-        {theme.style === 'bob' && (
+        {theme.style === 'bun' && (
           <path
-            d="M26.5 33C27 24.5 33 20 40 20C47 20 53 24.5 53.5 33C49.5 28.5 44 27 38 28C33 28.8 29 30.5 26.5 33Z"
+            d="M26.5 33.5C27.5 24 33 19.5 40 19.5C47 19.5 52.5 24 53.5 33.5C49 28.5 44 27 39.5 27.5C34.5 28 30 30 26.5 33.5Z"
             fill={theme.hair}
           />
         )}
 
-        {/* Friendly eyes & blush */}
-        <circle cx="34.5" cy="38.5" r="1.8" fill="#1F1E24" />
-        <circle cx="45.5" cy="38.5" r="1.8" fill="#1F1E24" />
-        <ellipse cx="31.5" cy="42.5" rx="2.6" ry="1.5" fill={theme.cheek} fillOpacity="0.65" />
-        <ellipse cx="48.5" cy="42.5" rx="2.6" ry="1.5" fill={theme.cheek} fillOpacity="0.65" />
+        {/* Brows & eyes */}
+        <path d="M32 34.5C33.5 33.7 35.2 33.7 36.5 34.5" stroke={theme.hair} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M43.5 34.5C44.8 33.7 46.5 33.7 48 34.5" stroke={theme.hair} strokeWidth="1.4" strokeLinecap="round" />
+        <circle cx="34.5" cy="38.5" r="1.7" fill="#0F1115" />
+        <circle cx="45.5" cy="38.5" r="1.7" fill="#0F1115" />
 
-        {/* Warm smile */}
+        {/* Subtle glasses for Arjun */}
+        {theme.hasGlasses && (
+          <g stroke="#0F1115" strokeWidth="1.3">
+            <rect x="30.2" y="35.3" width="8.5" height="6.5" rx="2.2" />
+            <rect x="41.3" y="35.3" width="8.5" height="6.5" rx="2.2" />
+            <path d="M38.7 38.2H41.3" />
+          </g>
+        )}
+
+        {/* Blush & warm smile */}
+        <ellipse cx="31.5" cy="42.5" rx="2.4" ry="1.4" fill={theme.cheek} fillOpacity="0.55" />
+        <ellipse cx="48.5" cy="42.5" rx="2.4" ry="1.4" fill={theme.cheek} fillOpacity="0.55" />
         <path
-          d="M36.5 44.5C38 46.5 42 46.5 43.5 44.5"
-          stroke="#1F1E24"
-          strokeWidth="1.8"
+          d="M36.5 44.8C38 46.6 42 46.6 43.5 44.8"
+          stroke="#0F1115"
+          strokeWidth="1.7"
           strokeLinecap="round"
         />
       </svg>

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import StudentAvatar from '../components/StudentAvatar'
 import { recommendedProjects } from '../data/projects'
@@ -6,41 +7,34 @@ import {
   dashboardStats,
   recentActivities,
   recommendedTeammates,
+  weeklyRhythm,
 } from '../data/students'
 
-// Soft pastel theme styles and mini curve SVG paths inspired by clean health/activity dashboards
+// Strict 4-color editorial palette: Blue, Bright Red, Black, White
 const statToneStyles = {
-  peach: {
-    iconBg: 'bg-[#FFE4D4]',
-    iconText: 'text-[#DF561C]',
-    badgeBg: 'bg-[#FFF3EC] text-[#C84915]',
-    stroke: '#EE7B48',
-    fill: '#FFE5D6',
+  blue: {
+    iconBg: 'bg-[#EFF6FF]',
+    iconText: 'text-[#2563EB]',
+    badgeBg: 'bg-[#EFF6FF] text-[#1D4ED8]',
+    stroke: '#2563EB',
+    fill: '#DBEAFE',
     curve: 'M0 28 C18 26, 28 14, 46 18 C64 22, 76 6, 98 12 C110 15, 115 22, 120 20',
   },
-  rose: {
-    iconBg: 'bg-[#FBE0E4]',
-    iconText: 'text-[#C94158]',
-    badgeBg: 'bg-[#FDF1F3] text-[#B8374D]',
-    stroke: '#DE6C7F',
-    fill: '#FCE1E5',
+  red: {
+    iconBg: 'bg-[#FEF2F2]',
+    iconText: 'text-[#E62E2D]',
+    badgeBg: 'bg-[#FEF2F2] text-[#CC2221]',
+    stroke: '#E62E2D',
+    fill: '#FEE2E2',
     curve: 'M0 22 C20 12, 34 28, 52 20 C70 12, 84 24, 102 10 C110 4, 116 10, 120 14',
   },
-  sky: {
-    iconBg: 'bg-[#D7EFF7]',
-    iconText: 'text-[#177E9F]',
-    badgeBg: 'bg-[#ECF7FB] text-[#156E8B]',
-    stroke: '#4DAEC9',
-    fill: '#D8F1F8',
+  black: {
+    iconBg: 'bg-[#F1F3F6]',
+    iconText: 'text-[#0F1115]',
+    badgeBg: 'bg-[#F1F3F6] text-[#0F1115]',
+    stroke: '#0F1115',
+    fill: '#E5E7EB',
     curve: 'M0 26 C18 28, 32 18, 48 16 C64 14, 78 24, 96 14 C106 8, 114 10, 120 8',
-  },
-  indigo: {
-    iconBg: 'bg-[#E1E6FF]',
-    iconText: 'text-[#1F3EFF]',
-    badgeBg: 'bg-[#EFF2FF] text-[#1F3EFF]',
-    stroke: '#4F67FF',
-    fill: '#E0E6FF',
-    curve: 'M0 24 C18 18, 34 8, 52 14 C70 20, 82 10, 100 6 C110 4, 115 8, 120 12',
   },
 }
 
@@ -102,31 +96,36 @@ function StatIcon({ id }) {
 }
 
 export default function Dashboard() {
+  // Interactive day selection for the Weekly Collaboration Rhythm chart
+  const [selectedDay, setSelectedDay] = useState('Sat')
+  const activeRhythmDay =
+    weeklyRhythm.find((item) => item.day === selectedDay) || weeklyRhythm[0]
+
   return (
     <div className="space-y-6 pb-8">
-      {/* A. Welcome Section with custom vector collaboration illustration */}
-      <section className="animate-enter overflow-hidden rounded-3xl border border-black/6 bg-white p-6 shadow-2xs sm:p-8">
+      {/* A. Welcome Section with crisp Blue/Red/Black/White collaboration visual */}
+      <section className="animate-enter overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-8">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF1E8] px-3 py-1 text-xs font-semibold text-[#D9531E]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B2C]" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#FEF2F2] px-3 py-1 text-xs font-semibold text-[#E62E2D]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E62E2D]" />
               <span>Student Workspace · v0.2</span>
             </span>
 
-            <h2 className="font-display mt-4 text-2xl font-semibold tracking-tight text-[#111111] sm:text-4xl">
+            <h2 className="font-display mt-4 text-2xl font-semibold tracking-tight text-[#0F1115] sm:text-4xl">
               Welcome back, Rahul!
             </h2>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#5C5C59] sm:text-base">
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#4B5563] sm:text-base">
               Ready to turn your ideas into something amazing?
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 to="/app/projects"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#1F3EFF] py-2.5 pr-3 pl-5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1631D9] active:scale-[0.98]"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#2563EB] py-2.5 pr-3 pl-5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] active:scale-[0.98]"
               >
                 <span>Explore Projects</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#1F3EFF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#2563EB] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <svg viewBox="0 0 20 20" fill="none" className="h-3.5 w-3.5" aria-hidden="true">
                     <path
                       d="M6 14L14 6M14 6H7.5M14 6V12.5"
@@ -141,82 +140,67 @@ export default function Dashboard() {
 
               <Link
                 to="/app/teammates"
-                className="rounded-full border border-black/12 bg-[#FAF8F4] px-5 py-2.5 text-sm font-medium text-[#111111] transition-colors hover:border-black/25 hover:bg-[#F1EEE7]"
+                className="rounded-full border border-[#E4E7EC] bg-[#F7F8FA] px-5 py-2.5 text-sm font-medium text-[#0F1115] transition-colors hover:border-[#0F1115] hover:bg-white"
               >
                 Find Teammates
               </Link>
             </div>
           </div>
 
-          {/* Flat pastel vector graphic representing students collaborating */}
+          {/* Crisp UI-integrated team match snapshot graphic */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-[#F5F2FF] p-4 sm:p-5">
-              <svg
-                viewBox="0 0 360 190"
-                fill="none"
-                className="h-auto w-full"
-                role="img"
-                aria-label="Illustration of students sharing ideas and collaborating on a project"
-              >
-                {/* Soft pastel backdrop shapes */}
-                <circle cx="85" cy="95" r="64" fill="#E6E1FF" />
-                <circle cx="268" cy="86" r="56" fill="#FFE6D6" />
-                <rect x="44" y="138" width="272" height="22" rx="11" fill="#FFFFFF" />
+            <div className="rounded-2xl border border-[#E4E7EC] bg-[#F7F8FA] p-4 sm:p-5">
+              <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#E62E2D]" />
+                  <span className="text-xs font-semibold text-[#0F1115]">
+                    Active Collaboration Pod
+                  </span>
+                </div>
+                <span className="rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                  Skill Sync
+                </span>
+              </div>
 
-                {/* Floating idea cards */}
-                <rect x="42" y="24" width="96" height="44" rx="12" fill="#FFFFFF" />
-                <circle cx="62" cy="46" r="9" fill="#FF6B2C" />
-                <rect x="78" y="40" width="44" height="5" rx="2.5" fill="#232321" />
-                <rect x="78" y="50" width="32" height="4" rx="2" fill="#B5B2AA" />
+              {/* Three aligned student avatar cards connected cleanly */}
+              <div className="mt-4 grid grid-cols-3 gap-2.5">
+                <div className="flex flex-col items-center rounded-xl border border-[#E4E7EC] bg-white p-3 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                  <StudentAvatar variant="rahul" size="sm" />
+                  <p className="mt-2 text-xs font-semibold text-[#0F1115]">Rahul</p>
+                  <span className="mt-1 rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10px] font-semibold text-[#2563EB]">
+                    Python
+                  </span>
+                </div>
 
-                <rect x="220" y="20" width="102" height="44" rx="12" fill="#FFFFFF" />
-                <circle cx="240" cy="42" r="9" fill="#1F3EFF" />
-                <rect x="256" y="36" width="48" height="5" rx="2.5" fill="#232321" />
-                <rect x="256" y="46" width="36" height="4" rx="2" fill="#B5B2AA" />
+                <div className="flex flex-col items-center rounded-xl border border-[#E4E7EC] bg-white p-3 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                  <StudentAvatar variant="aditi" size="sm" />
+                  <p className="mt-2 text-xs font-semibold text-[#0F1115]">Aditi</p>
+                  <span className="mt-1 rounded-full bg-[#FEF2F2] px-2 py-0.5 text-[10px] font-semibold text-[#E62E2D]">
+                    Figma
+                  </span>
+                </div>
 
-                {/* Left student character */}
-                <circle cx="122" cy="84" r="17" fill="#F2C0A2" />
-                <path
-                  d="M105 83C105 71 113 65 122 65C131 65 139 71 139 83C134 77 127 75 120 76C114 77 109 79 105 83Z"
-                  fill="#232321"
-                />
-                <path
-                  d="M96 140C98 118 108 108 122 108C136 108 146 118 148 140H96Z"
-                  fill="#6C63FF"
-                />
+                <div className="flex flex-col items-center rounded-xl border border-[#E4E7EC] bg-white p-3 text-center transition-transform duration-200 hover:-translate-y-0.5">
+                  <StudentAvatar variant="arjun" size="sm" />
+                  <p className="mt-2 text-xs font-semibold text-[#0F1115]">Arjun</p>
+                  <span className="mt-1 rounded-full bg-[#F1F3F6] px-2 py-0.5 text-[10px] font-semibold text-[#0F1115]">
+                    React
+                  </span>
+                </div>
+              </div>
 
-                {/* Right student character */}
-                <circle cx="236" cy="84" r="17" fill="#E6B697" />
-                <path
-                  d="M219 82C219 70 227 64 236 64C246 64 253 70 253 82C249 77 243 75 236 75C229 75 224 77 219 82Z"
-                  fill="#2E2740"
-                />
-                <path
-                  d="M210 140C212 118 222 108 236 108C250 108 260 118 262 140H210Z"
-                  fill="#FF7A45"
-                />
-
-                {/* Shared laptop in the middle */}
-                <path d="M150 138L160 105H204L194 138H150Z" fill="#232321" />
-                <rect x="136" y="135" width="76" height="6" rx="3" fill="#464542" />
-                <circle cx="179" cy="121" r="4" fill="#FFFFFF" fillOpacity="0.8" />
-
-                {/* Sparkle connection dots */}
-                <circle cx="179" cy="48" r="5" fill="#22B89A" />
-                <path
-                  d="M148 48H167M191 48H210"
-                  stroke="#A8A4CE"
-                  strokeWidth="2"
-                  strokeDasharray="4 4"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <div className="mt-3.5 flex items-center justify-between rounded-xl bg-[#0F1115] px-3.5 py-2.5 text-white">
+                <span className="text-xs font-medium text-white/90">
+                  Building: AI Study Assistant
+                </span>
+                <span className="h-2 w-2 rounded-full bg-[#E62E2D]" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* B. Four Statistics Cards with pastel badges and SVG trend curves */}
+      {/* B. Four Statistics Cards with crisp Blue, Bright Red, and Black accents */}
       <section aria-label="Student statistics">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {dashboardStats.map((stat, index) => {
@@ -224,35 +208,33 @@ export default function Dashboard() {
             return (
               <div
                 key={stat.id}
-                style={{ animationDelay: `${index * 60}ms` }}
-                className="animate-pop flex flex-col justify-between rounded-2xl border border-black/6 bg-white p-5 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:shadow-sm"
+                style={{ animationDelay: `${index * 55}ms` }}
+                className="animate-pop flex flex-col justify-between rounded-2xl border border-[#E4E7EC] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-xs"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl ${style.iconBg} ${style.iconText}`}
-                    >
-                      <StatIcon id={stat.id} />
-                    </span>
-                    <p className="text-sm font-medium text-[#4A4A46]">
-                      {stat.label}
-                    </p>
-                  </div>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${style.iconBg} ${style.iconText}`}
+                  >
+                    <StatIcon id={stat.id} />
+                  </span>
+                  <p className="text-sm font-semibold text-[#1F2937]">
+                    {stat.label}
+                  </p>
                 </div>
 
                 <div className="mt-4 flex items-end justify-between gap-2">
                   <div>
-                    <p className="font-display tabular-nums text-3xl font-semibold tracking-tight text-[#111111]">
+                    <p className="tabular-nums text-3xl font-bold tracking-tight text-[#0F1115]">
                       {stat.value}
                     </p>
                     <span
-                      className={`mt-1.5 inline-block rounded-lg px-2 py-0.5 text-[11px] font-medium ${style.badgeBg}`}
+                      className={`mt-1.5 inline-block whitespace-nowrap rounded-lg px-2.5 py-0.5 text-[11px] font-semibold ${style.badgeBg}`}
                     >
                       {stat.note}
                     </span>
                   </div>
 
-                  {/* Delicate sparkline curve */}
+                  {/* Clean sparkline curve */}
                   <svg
                     viewBox="0 0 120 34"
                     fill="none"
@@ -262,7 +244,7 @@ export default function Dashboard() {
                     <path
                       d={`${style.curve} L120 34 L0 34 Z`}
                       fill={style.fill}
-                      fillOpacity="0.6"
+                      fillOpacity="0.65"
                     />
                     <path
                       d={style.curve}
@@ -284,19 +266,19 @@ export default function Dashboard() {
           <div>
             <h2
               id="recommended-projects-heading"
-              className="font-display text-xl font-semibold tracking-tight text-[#111111] sm:text-2xl"
+              className="font-display text-xl font-semibold tracking-tight text-[#0F1115] sm:text-2xl"
             >
               Recommended Projects
             </h2>
-            <p className="mt-0.5 text-sm text-[#5C5C59]">
+            <p className="mt-0.5 text-sm text-[#4B5563]">
               Projects looking for enthusiastic student teammates right now.
             </p>
           </div>
           <Link
             to="/app/projects"
-            className="text-sm font-medium text-[#1F3EFF] transition-colors hover:underline"
+            className="text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
           >
-            View all
+            View all →
           </Link>
         </div>
 
@@ -304,7 +286,7 @@ export default function Dashboard() {
           {recommendedProjects.map((project) => (
             <article
               key={project.id}
-              className="flex flex-col justify-between rounded-2xl border border-black/6 bg-white p-5 shadow-2xs transition-all duration-200 hover:-translate-y-1 hover:shadow-sm"
+              className="group flex flex-col justify-between rounded-2xl border border-[#E4E7EC] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#2563EB]/40 hover:shadow-xs"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -313,15 +295,15 @@ export default function Dashboard() {
                   >
                     {project.category}
                   </span>
-                  <span className="text-xs font-medium text-[#5C5C59]">
+                  <span className="tabular-nums text-xs font-semibold text-[#374151]">
                     {project.teamMembers} members
                   </span>
                 </div>
 
-                <h3 className="font-display mt-4 text-lg font-semibold tracking-tight text-[#111111]">
+                <h3 className="font-display mt-4 text-lg font-semibold tracking-tight text-[#0F1115]">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5C5C59]">
+                <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
                   {project.description}
                 </p>
 
@@ -329,7 +311,7 @@ export default function Dashboard() {
                   {project.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-full border border-black/8 bg-[#FAF8F4] px-2.5 py-1 text-xs font-medium text-[#111111]"
+                      className="rounded-full border border-[#E4E7EC] bg-[#F7F8FA] px-2.5 py-1 text-xs font-medium text-[#0F1115]"
                     >
                       {skill}
                     </span>
@@ -337,15 +319,15 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-black/6 pt-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E4E7EC] pt-4">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#E62E2D]" />
                   {project.status}
                 </span>
 
                 <Link
                   to={`/app/projects/${project.id}`}
-                  className="rounded-full bg-[#232321] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1F3EFF]"
+                  className="rounded-full bg-[#0F1115] px-4 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#2563EB]"
                 >
                   View Project
                 </Link>
@@ -355,75 +337,148 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* D & E. Bottom Split: Recommended Teammates + Dark Charcoal Activity Panel */}
+      {/* D & E. Bottom Split: Recommended Teammates + Collaboration Rhythm on left; Black Activity Panel on right */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* D. Recommended Teammates */}
-        <section
-          aria-labelledby="recommended-teammates-heading"
-          className="lg:col-span-7"
-        >
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h2
-                id="recommended-teammates-heading"
-                className="font-display text-xl font-semibold tracking-tight text-[#111111] sm:text-2xl"
+        <div className="space-y-6 lg:col-span-7">
+          {/* D. Recommended Teammates */}
+          <section aria-labelledby="recommended-teammates-heading">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2
+                  id="recommended-teammates-heading"
+                  className="font-display text-xl font-semibold tracking-tight text-[#0F1115] sm:text-2xl"
+                >
+                  Recommended Teammates
+                </h2>
+                <p className="mt-0.5 text-sm text-[#4B5563]">
+                  Students whose interests and skills complement yours.
+                </p>
+              </div>
+              <Link
+                to="/app/teammates"
+                className="text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
               >
-                Recommended Teammates
-              </h2>
-              <p className="mt-0.5 text-sm text-[#5C5C59]">
-                Students whose interests and skills complement yours.
-              </p>
+                Browse mates →
+              </Link>
             </div>
-            <Link
-              to="/app/teammates"
-              className="text-sm font-medium text-[#1F3EFF] transition-colors hover:underline"
-            >
-              Browse mates
-            </Link>
-          </div>
 
-          <div className="mt-4 space-y-3.5">
-            {recommendedTeammates.map((student) => (
-              <div
-                key={student.id}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-black/6 bg-white p-4 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm sm:flex-row sm:items-center sm:p-5"
-              >
-                <div className="flex items-start gap-4 sm:items-center">
-                  <StudentAvatar variant={student.avatarVariant} size="md" />
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-[#111111]">
-                      {student.name}
-                    </h3>
-                    <p className="text-xs font-medium text-[#5C5C59]">
-                      {student.role}
-                    </p>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {student.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-full bg-[#FAF8F4] px-2.5 py-0.5 text-xs font-medium text-[#3C3B37] ring-1 ring-black/8"
-                        >
-                          {skill}
-                        </span>
-                      ))}
+            <div className="mt-4 space-y-3.5">
+              {recommendedTeammates.map((student) => (
+                <div
+                  key={student.id}
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E4E7EC] bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD5E1] hover:shadow-xs sm:flex-row sm:items-center sm:p-5"
+                >
+                  <div className="flex items-start gap-4 sm:items-center">
+                    <StudentAvatar variant={student.avatarVariant} size="md" />
+                    <div>
+                      <h3 className="font-display text-base font-semibold text-[#0F1115]">
+                        {student.name}
+                      </h3>
+                      <p className="text-xs font-medium text-[#4B5563]">
+                        {student.role}
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {student.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="rounded-full border border-[#E4E7EC] bg-[#F7F8FA] px-2.5 py-0.5 text-xs font-medium text-[#1F2937]"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
+
+                  <Link
+                    to="/app/teammates"
+                    className="self-start rounded-full border border-[#E4E7EC] bg-[#F7F8FA] px-4 py-2 text-xs font-semibold text-[#0F1115] transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white sm:self-center"
+                  >
+                    View Profile
+                  </Link>
                 </div>
+              ))}
+            </div>
+          </section>
 
-                <Link
-                  to="/app/teammates"
-                  className="self-start rounded-full border border-black/12 bg-[#FAF8F4] px-4 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#1F3EFF] hover:bg-[#1F3EFF] hover:text-white sm:self-center"
+          {/* Interactive Weekly Collaboration Rhythm bar chart (Blue, Bright Red, Black) */}
+          <section
+            aria-labelledby="collaboration-rhythm-heading"
+            className="rounded-3xl border border-[#E4E7EC] bg-white p-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2
+                  id="collaboration-rhythm-heading"
+                  className="font-display text-lg font-semibold tracking-tight text-[#0F1115]"
                 >
-                  View Profile
-                </Link>
+                  Collaboration Rhythm
+                </h2>
+                <p className="text-xs text-[#4B5563]">
+                  Sample weekly activity across {activeRhythmDay.day} — click a
+                  bar to inspect
+                </p>
               </div>
-            ))}
-          </div>
-        </section>
+              <div className="flex items-center gap-3 text-[11px] font-medium text-[#4B5563]">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
+                  Ideas ({activeRhythmDay.ideas})
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#E62E2D]" />
+                  Building ({activeRhythmDay.building})
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#0F1115]" />
+                  Pairing ({activeRhythmDay.pairing})
+                </span>
+              </div>
+            </div>
 
-        {/* E. Recent Activity & Student Snapshot in soothing dark charcoal card */}
+            <div className="mt-6 grid grid-cols-7 items-end gap-2 sm:gap-4">
+              {weeklyRhythm.map((item) => {
+                const isSelected = item.day === selectedDay
+                return (
+                  <button
+                    key={item.day}
+                    type="button"
+                    onClick={() => setSelectedDay(item.day)}
+                    aria-pressed={isSelected}
+                    className={`group flex cursor-pointer flex-col items-center gap-2 rounded-2xl py-2 transition-colors ${
+                      isSelected ? 'bg-[#F1F3F6]' : 'hover:bg-[#F7F8FA]'
+                    }`}
+                  >
+                    <div className="flex h-28 flex-col justify-end gap-1">
+                      <span
+                        className="w-2.5 rounded-full bg-[#0F1115] transition-all duration-300 group-hover:scale-y-105"
+                        style={{ height: `${item.pairing}px` }}
+                      />
+                      <span
+                        className="w-2.5 rounded-full bg-[#E62E2D] transition-all duration-300 group-hover:scale-y-105"
+                        style={{ height: `${item.building}px` }}
+                      />
+                      <span
+                        className="w-2.5 rounded-full bg-[#2563EB] transition-all duration-300 group-hover:scale-y-105"
+                        style={{ height: `${item.ideas}px` }}
+                      />
+                    </div>
+                    <span
+                      className={`text-[11px] font-semibold ${
+                        isSelected ? 'text-[#0F1115]' : 'text-[#6B7280]'
+                      }`}
+                    >
+                      {item.day}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </section>
+        </div>
+
+        {/* E. Recent Activity & Student Snapshot in crisp Black panel */}
         <aside className="lg:col-span-5">
-          <div className="flex h-full flex-col justify-between rounded-3xl bg-[#232321] p-6 text-white shadow-sm">
+          <div className="flex h-full flex-col justify-between rounded-3xl bg-[#0F1115] p-6 text-white">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-display text-lg font-semibold tracking-tight text-white">
@@ -434,18 +489,18 @@ export default function Dashboard() {
                 </span>
               </div>
 
-              {/* Pastel quick snapshot blocks inspired by Screenshot 1's dark panel */}
+              {/* Clean Blue & Bright Red tinted snapshot cards */}
               <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-[#FCE8D5] p-3.5 text-[#111111]">
-                  <p className="text-[11px] font-semibold text-[#7E4826] uppercase">
+                <div className="rounded-2xl bg-[#EFF6FF] p-3.5 text-[#0F1115]">
+                  <p className="text-[11px] font-semibold text-[#2563EB] uppercase">
                     Your Track
                   </p>
                   <p className="font-display mt-1 text-sm font-semibold">
                     B.Tech AI · Sem 1
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#DCF2F8] p-3.5 text-[#111111]">
-                  <p className="text-[11px] font-semibold text-[#175D73] uppercase">
+                <div className="rounded-2xl bg-[#FEF2F2] p-3.5 text-[#0F1115]">
+                  <p className="text-[11px] font-semibold text-[#E62E2D] uppercase">
                     Core Focus
                   </p>
                   <p className="font-display mt-1 text-sm font-semibold">
@@ -475,7 +530,7 @@ export default function Dashboard() {
               </ul>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-white/8 p-4">
+            <div className="mt-6 rounded-2xl border border-white/12 bg-white/6 p-4">
               <p className="text-xs leading-relaxed text-white/75">
                 Tip: Explore sample projects or check out teammate profiles to
                 see how collaboration matching will work in v0.3.

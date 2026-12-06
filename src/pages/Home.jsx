@@ -8,10 +8,8 @@ import CTA from '../components/CTA'
 import Footer from '../components/Footer'
 
 export default function Home() {
-  // Holds a short informational message for v0.1 preview actions (e.g. Login / Sign Up)
   const [noticeMessage, setNoticeMessage] = useState('')
 
-  // Automatically clear the preview message after 5 seconds
   useEffect(() => {
     if (!noticeMessage) return
 
@@ -29,7 +27,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-dvh bg-[#F4F4F0] text-[#111111]">
+    <div className="min-h-dvh bg-[#F7F8FA] text-[#0F1115]">
       <Navbar onPreviewNotice={showPreviewNotice} />
 
       <main>
@@ -49,10 +47,10 @@ export default function Home() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-enter fixed right-4 bottom-4 left-4 z-50 mx-auto flex max-w-md items-start justify-between gap-4 rounded-2xl border border-black/15 bg-[#111111] p-4 text-sm text-white shadow-lg sm:left-auto"
+          className="animate-enter fixed right-4 bottom-4 left-4 z-50 mx-auto flex max-w-md items-start justify-between gap-4 rounded-2xl border border-white/10 bg-[#0F1115] p-4 text-sm text-white shadow-lg sm:left-auto"
         >
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.08em] text-[#7D92FF] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.08em] text-[#60A5FA] uppercase">
               MakeMates v0.1 Preview
             </p>
             <p className="mt-1 leading-relaxed text-white/90">{noticeMessage}</p>

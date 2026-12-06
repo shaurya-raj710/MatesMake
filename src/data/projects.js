@@ -88,8 +88,8 @@ export const recommendedProjects = [
     skills: ['Python', 'Machine Learning', 'React'],
     teamMembers: 3,
     status: 'Looking for teammates',
-    accentBg: 'bg-[#EFF2FF]',
-    accentText: 'text-[#1F3EFF]',
+    accentBg: 'bg-[#EFF6FF]',
+    accentText: 'text-[#2563EB]',
   },
   {
     id: 'smart-expense-tracker',
@@ -100,8 +100,8 @@ export const recommendedProjects = [
     skills: ['JavaScript', 'React', 'CSS'],
     teamMembers: 2,
     status: 'Looking for teammates',
-    accentBg: 'bg-[#FFF1E8]',
-    accentText: 'text-[#E05319]',
+    accentBg: 'bg-[#FEF2F2]',
+    accentText: 'text-[#E62E2D]',
   },
   {
     id: 'campus-connect',
@@ -112,7 +112,7 @@ export const recommendedProjects = [
     skills: ['HTML', 'CSS', 'JavaScript'],
     teamMembers: 4,
     status: 'Looking for teammates',
-    accentBg: 'bg-[#ECF7FB]',
-    accentText: 'text-[#177E9F]',
+    accentBg: 'bg-[#F1F3F6]',
+    accentText: 'text-[#0F1115]',
   },
 ];

@@ -17,20 +17,20 @@ export default function ProjectDetails() {
       }
     >
       {project && (
-        <div className="rounded-2xl border border-black/8 bg-[#FAF8F4] p-5">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#5C5C59]">
-            <span className="rounded-full bg-white px-3 py-1 text-[#111111] ring-1 ring-black/8">
+        <div className="rounded-2xl border border-[#E4E7EC] bg-[#F7F8FA] p-5">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#4B5563]">
+            <span className="rounded-full bg-white px-3 py-1 text-[#0F1115] ring-1 ring-[#E4E7EC]">
               {project.category}
             </span>
             <span>{project.teamMembers} members</span>
             <span>·</span>
-            <span className="text-emerald-700">{project.status}</span>
+            <span className="text-[#2563EB]">{project.status}</span>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             {project.skills.map((skill) => (
               <span
                 key={skill}
-                className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#111111] ring-1 ring-black/8"
+                className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#0F1115] ring-1 ring-[#E4E7EC]"
               >
                 {skill}
               </span>
@@ -42,7 +42,7 @@ export default function ProjectDetails() {
       <div className="mt-4">
         <Link
           to="/app/projects"
-          className="text-sm font-medium text-[#1F3EFF] hover:underline"
+          className="text-sm font-semibold text-[#2563EB] hover:underline"
         >
           Browse all sample projects
         </Link>

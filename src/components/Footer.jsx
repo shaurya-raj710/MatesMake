@@ -2,7 +2,7 @@
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0E0F12] pt-14 pb-8 text-white sm:pt-16">
+    <footer className="bg-[#0F1115] pt-14 pb-8 text-white sm:pt-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand summary */}
@@ -11,7 +11,7 @@ export default function Footer() {
               href="#home"
               className="font-display inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F3EFF] text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-white">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -37,7 +37,7 @@ export default function Footer() {
             </p>
 
             <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/75">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1F3EFF]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#E62E2D]" />
               <span>v0.1 Frontend Landing Page</span>
             </p>
           </div>
@@ -120,9 +120,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Oversized subtle watermark wordmark matching reference footer */}
+        {/* Oversized subtle watermark wordmark */}
         <div aria-hidden="true" className="mt-12 overflow-hidden sm:mt-16">
-          <p className="font-display text-center text-[clamp(3.2rem,14vw,10.5rem)] leading-none font-bold tracking-tight text-white/[0.08] select-none">
+          <p className="font-display text-center text-[clamp(3.2rem,14vw,10.5rem)] leading-none font-bold tracking-tight text-white/[0.07] select-none">
             makemates
           </p>
         </div>
