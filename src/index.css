@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* Register custom fonts so Tailwind utilities like font-sans and font-mono use them */
+/* Register custom fonts: DM Sans for friendly UI copy, Space Grotesk for bold headings */
 @theme {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "DM Sans", system-ui, sans-serif;
 }
 
 @layer base {
@@ -13,6 +13,13 @@
     color: #111111;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
   }
 
   /* Respect users who prefer minimal motion */
@@ -31,5 +38,40 @@
   button:focus-visible {
     outline: 2px solid #1f3eff;
     outline-offset: 3px;
+  }
+}
+
+/* Gentle entrance animation for hero elements and popups (compositor-friendly) */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Default to visible; animate only when user has not opted into reduced motion */
+.animate-enter {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-enter {
+    animation: fadeUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-delay-1 {
+    animation-delay: 80ms;
+  }
+
+  .animate-delay-2 {
+    animation-delay: 160ms;
+  }
+
+  .animate-delay-3 {
+    animation-delay: 240ms;
   }
 }

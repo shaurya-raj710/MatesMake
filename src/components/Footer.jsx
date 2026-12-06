@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <a
               href="#home"
-              className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
+              className="font-display inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F3EFF] text-white">
                 <svg
@@ -32,11 +32,11 @@ export default function Footer() {
             </a>
 
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
-              Find your people. Build your ideas. A student collaboration
-              platform for turning campus ideas into real projects.
+              Find your people. Build your ideas. A friendly student
+              collaboration platform for turning campus ideas into real projects.
             </p>
 
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] text-white/75">
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/75">
               <span className="h-1.5 w-1.5 rounded-full bg-[#1F3EFF]" />
               <span>v0.1 Frontend Landing Page</span>
             </p>
@@ -45,7 +45,7 @@ export default function Footer() {
           {/* Navigation, Focus, and Social placeholder columns */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h3 className="font-mono text-[11px] tracking-wider text-white/45 uppercase">
+              <h3 className="text-[11px] font-semibold tracking-[0.08em] text-white/45 uppercase">
                 Pages
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/80">
@@ -79,51 +79,39 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] tracking-wider text-white/45 uppercase">
+              <h3 className="text-[11px] font-semibold tracking-[0.08em] text-white/45 uppercase">
                 Focus
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/65">
                 <li>Skill-Based Matching</li>
-                <li>Student Teammates</li>
+                <li>Friendly Teammates</li>
                 <li>Real-World Projects</li>
-                <li>Weekly Availability</li>
+                <li>Learning Together</li>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] tracking-wider text-white/45 uppercase">
+              <h3 className="text-[11px] font-semibold tracking-[0.08em] text-white/45 uppercase">
                 Social
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-white/80">
                 <li>
-                  <a
-                    href="#join"
-                    className="transition-colors hover:text-white"
-                  >
+                  <a href="#join" className="transition-colors hover:text-white">
                     GitHub
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#join"
-                    className="transition-colors hover:text-white"
-                  >
+                  <a href="#join" className="transition-colors hover:text-white">
                     LinkedIn
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#join"
-                    className="transition-colors hover:text-white"
-                  >
+                  <a href="#join" className="transition-colors hover:text-white">
                     X / Twitter
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#join"
-                    className="transition-colors hover:text-white"
-                  >
+                  <a href="#join" className="transition-colors hover:text-white">
                     Discord
                   </a>
                 </li>
@@ -134,7 +122,7 @@ export default function Footer() {
 
         {/* Oversized subtle watermark wordmark matching reference footer */}
         <div aria-hidden="true" className="mt-12 overflow-hidden sm:mt-16">
-          <p className="text-center text-[clamp(3.2rem,14vw,10.5rem)] leading-none font-bold tracking-tight text-white/[0.08] select-none">
+          <p className="font-display text-center text-[clamp(3.2rem,14vw,10.5rem)] leading-none font-bold tracking-tight text-white/[0.08] select-none">
             makemates
           </p>
         </div>

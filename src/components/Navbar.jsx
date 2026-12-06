@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 // Reusable navigation links so desktop and mobile menus stay in sync
 const navLinks = [
@@ -11,6 +11,42 @@ const navLinks = [
 export default function Navbar({ onPreviewNotice }) {
   // Controls whether the mobile dropdown menu is open or closed
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  // Add a subtle shadow once the page scrolls down
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(window.scrollY > 10)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Close mobile menu when pressing Escape or resizing back to desktop width
+  useEffect(() => {
+    if (!isMenuOpen) return
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false)
+      }
+    }
+
+    function handleResize() {
+      if (window.innerWidth >= 768) {
+        setIsMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [isMenuOpen])
 
   function handleLinkClick() {
     setIsMenuOpen(false)
@@ -24,14 +60,18 @@ export default function Navbar({ onPreviewNotice }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/10 bg-[#F4F4F0]/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b border-black/10 bg-[#F4F4F0]/90 backdrop-blur-md transition-shadow duration-200 ${
+        isScrolled ? 'shadow-xs' : ''
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand logo and name */}
         <a
           href="#home"
-          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#111111]"
+          className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#111111]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F3EFF] text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F3EFF] text-white transition-transform duration-200 hover:scale-105">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -76,7 +116,7 @@ export default function Navbar({ onPreviewNotice }) {
           <button
             type="button"
             onClick={() => handleAuthClick('Sign Up')}
-            className="cursor-pointer rounded-full bg-[#1F3EFF] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1631D9]"
+            className="cursor-pointer rounded-full bg-[#1F3EFF] px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1631D9]"
           >
             Sign Up
           </button>
@@ -117,7 +157,7 @@ export default function Navbar({ onPreviewNotice }) {
       {isMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="border-t border-black/10 bg-[#F4F4F0] px-4 py-4 md:hidden"
+          className="animate-enter border-t border-black/10 bg-[#F4F4F0] px-4 py-4 md:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {navLinks.map((link) => (
