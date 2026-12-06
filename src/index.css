@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Register custom fonts so Tailwind utilities like font-sans and font-mono use them */
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f4f4f0;
+    color: #111111;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Respect users who prefer minimal motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Offset anchor jumps so sticky navbar does not cover section headings */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #1f3eff;
+    outline-offset: 3px;
+  }
+}
