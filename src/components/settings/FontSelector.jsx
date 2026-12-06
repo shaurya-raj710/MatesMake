@@ -35,7 +35,7 @@ export default function FontSelector({
           Typography
         </h3>
         <p className="mm-settings-subtext mt-0.5 text-xs font-medium text-[#4B5563]">
-          Pick a readable interface font across MakeMates.
+          Pick a readable interface font across MatesMake.
         </p>
 
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">

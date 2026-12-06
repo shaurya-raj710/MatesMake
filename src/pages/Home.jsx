@@ -22,7 +22,7 @@ export default function Home() {
 
   function showPreviewNotice(label) {
     setNoticeMessage(
-      `${label} is part of MakeMates v0.2. Right now you are viewing the v0.1 frontend landing page.`
+      `${label} is part of MatesMake v0.2. Right now you are viewing the v0.1 frontend landing page.`
     )
   }
 
@@ -51,7 +51,7 @@ export default function Home() {
         >
           <div>
             <p className="text-[11px] font-semibold tracking-[0.08em] text-[#60A5FA] uppercase">
-              MakeMates v0.1 Preview
+              MatesMake v0.1 Preview
             </p>
             <p className="mt-1 leading-relaxed text-white/90">{noticeMessage}</p>
           </div>

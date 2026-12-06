@@ -1,4 +1,7 @@
 import StudentAvatar from '../StudentAvatar'
+import { IllustratedAvatar } from '../settings/AvatarSelector'
+import { useSettings } from '../../context/useSettings'
+import { avatarCollection } from '../../data/settingsData'
 import {
   DaisyFlower,
   LeafSprig,
@@ -25,11 +28,16 @@ function calculateCompletion(profile) {
 }
 
 export default function ProfileHero({ profile, onEditClick }) {
+  const { settings } = useSettings()
+  const activeAvatar =
+    avatarCollection.find(
+      (item) => item.id === settings.identity.selectedAvatarId
+    ) || avatarCollection[0]
   const completionPercent = calculateCompletion(profile)
   const completedSegments = Math.max(1, Math.round((completionPercent / 100) * 5))
 
   return (
-    <section className="animate-enter group relative overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-8 lg:p-10">
+    <section className="animate-enter mm-surface-card group relative overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-8 lg:p-10">
       {/* Soft flat pastel shapes in corners */}
       <div
         aria-hidden="true"
@@ -56,7 +64,17 @@ export default function ProfileHero({ profile, onEditClick }) {
         <div className="flex flex-col items-center lg:col-span-4">
           <div className="relative flex flex-col items-center rounded-3xl border border-[#E4E7EC] bg-[#FEF9C3] p-5 transition-transform duration-300 hover:-translate-y-1">
             <div className="rounded-2xl bg-white p-1.5">
-              <StudentAvatar variant="rahul" size="xl" />
+              {settings.identity.profilePicture ? (
+                <img
+                  src={settings.identity.profilePicture}
+                  alt={profile.name}
+                  className="h-28 w-28 rounded-2xl object-cover sm:h-32 sm:w-32"
+                />
+              ) : settings.identity.selectedAvatarId !== 'avatar-1' ? (
+                <IllustratedAvatar avatar={activeAvatar} size="xl" />
+              ) : (
+                <StudentAvatar variant="rahul" size="xl" />
+              )}
             </div>
 
             {/* Clean flat pill label */}
@@ -77,8 +95,8 @@ export default function ProfileHero({ profile, onEditClick }) {
           </div>
 
           {/* Segmented Profile Completion Indicator */}
-          <div className="mt-5 w-full max-w-[240px] rounded-2xl border border-[#E4E7EC] bg-[#F7F8FA] p-3.5">
-            <div className="flex items-center justify-between text-xs font-bold text-[#0F1115]">
+          <div className="mm-surface-muted mt-5 w-full max-w-[240px] rounded-2xl border border-[#E4E7EC] bg-[#F7F8FA] p-3.5">
+            <div className="mm-surface-text flex items-center justify-between text-xs font-bold text-[#0F1115]">
               <span>Profile Vibe</span>
               <span className="tabular-nums text-[#2563EB]">
                 {completionPercent}% Complete
@@ -120,7 +138,7 @@ export default function ProfileHero({ profile, onEditClick }) {
             </span>
           </div>
 
-          <h1 className="font-display mt-3.5 text-3xl font-extrabold tracking-tight text-[#0F1115] sm:text-5xl">
+          <h1 className="font-display mm-surface-text mt-3.5 text-3xl font-extrabold tracking-tight text-[#0F1115] sm:text-5xl">
             {profile.name}
           </h1>
           <SquiggleLine stroke="#E62E2D" className="mt-1 h-3.5 w-32" />
@@ -166,11 +184,11 @@ export default function ProfileHero({ profile, onEditClick }) {
           </div>
 
           {/* Bio block */}
-          <div className="mt-5 rounded-2xl border border-[#E4E7EC] bg-[#F7F8FA] p-4 sm:p-5">
-            <p className="text-xs font-bold tracking-wider text-[#4B5563] uppercase">
+          <div className="mm-surface-muted mt-5 rounded-2xl border border-[#E4E7EC] bg-[#F7F8FA] p-4 sm:p-5">
+            <p className="mm-surface-subtext text-xs font-bold tracking-wider text-[#4B5563] uppercase">
               About Me
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed font-medium text-[#1F2937] sm:text-base">
+            <p className="mm-surface-text mt-1.5 text-sm leading-relaxed font-medium text-[#1F2937] sm:text-base">
               &ldquo;{profile.bio}&rdquo;
             </p>
           </div>

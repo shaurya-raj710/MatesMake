@@ -131,7 +131,7 @@ export default function Settings() {
           Settings
         </h1>
         <p className="mm-settings-subtext mt-1 text-sm font-medium text-[#4B5563] sm:text-base">
-          Make MakeMates work the way you like.
+          Make MatesMake work the way you like.
         </p>
       </header>
 
@@ -152,7 +152,9 @@ export default function Settings() {
         </div>
 
         <div className="space-y-6 lg:col-span-8 xl:col-span-9">
-          {renderActivePanel()}
+          <div key={activeSection} className="animate-panel">
+            {renderActivePanel()}
+          </div>
 
           {/* Mobile Account Actions placed separately at the bottom */}
           <div className="mm-settings-card rounded-2xl border border-[#E5E7EB] bg-white p-5 lg:hidden">
@@ -187,7 +189,7 @@ export default function Settings() {
       <ConfirmationModal
         isOpen={isDeleteModalOpen}
         title="Delete Account?"
-        message="This is only a frontend demonstration of MakeMates. No real account exists on a server, and nothing will actually be deleted."
+        message="This is only a frontend demonstration of MatesMake. No real account exists on a server, and nothing will actually be deleted."
         confirmLabel="Got It"
         onClose={() => setIsDeleteModalOpen(false)}
       />
@@ -197,7 +199,7 @@ export default function Settings() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-pop fixed right-4 bottom-4 z-50 flex max-w-sm items-center justify-between gap-3 rounded-2xl border border-[#0F1115] bg-[var(--mm-accent)] px-4 py-3 text-xs font-bold text-[var(--mm-accent-ink)] shadow-lg"
+          className="animate-pop fixed right-4 bottom-4 left-4 z-50 mx-auto flex max-w-sm items-center justify-between gap-3 rounded-2xl border border-[#0F1115] bg-[var(--mm-accent)] px-4 py-3 text-xs font-bold text-[var(--mm-accent-ink)] shadow-lg sm:left-auto"
         >
           <span>{statusMessage}</span>
           <button

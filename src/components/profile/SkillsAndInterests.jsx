@@ -68,7 +68,7 @@ export default function SkillsAndInterests({ skillCategories, interests }) {
       {/* Left: Flat Categorized Skills Card */}
       <section
         aria-labelledby="skills-heading"
-        className="group relative overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-7 lg:col-span-7"
+        className="mm-surface-card group relative overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-7 lg:col-span-7"
       >
         <SparkleDoodle
           fill="#FACC15"
@@ -81,13 +81,13 @@ export default function SkillsAndInterests({ skillCategories, interests }) {
           </span>
           <h2
             id="skills-heading"
-            className="font-display text-2xl font-bold tracking-tight text-[#0F1115]"
+            className="font-display mm-surface-text text-2xl font-bold tracking-tight text-[#0F1115]"
           >
             Skills &amp; Superpowers
           </h2>
         </div>
 
-        <p className="mt-1.5 text-sm font-medium text-[#4B5563]">
+        <p className="mm-surface-subtext mt-1.5 text-sm font-medium text-[#4B5563]">
           Tools and fundamentals I use to turn rough ideas into working builds.
         </p>
 
@@ -127,7 +127,7 @@ export default function SkillsAndInterests({ skillCategories, interests }) {
       {/* Right: Flat Playful Interests Board */}
       <section
         aria-labelledby="interests-heading"
-        className="group relative overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-7 lg:col-span-5"
+        className="mm-surface-card group relative overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white p-6 sm:p-7 lg:col-span-5"
       >
         <DaisyFlower
           petalColor="#DBEAFE"
@@ -141,13 +141,13 @@ export default function SkillsAndInterests({ skillCategories, interests }) {
           </span>
           <h2
             id="interests-heading"
-            className="font-display text-2xl font-bold tracking-tight text-[#0F1115]"
+            className="font-display mm-surface-text text-2xl font-bold tracking-tight text-[#0F1115]"
           >
             Things I Love
           </h2>
         </div>
 
-        <p className="mt-1.5 text-sm font-medium text-[#4B5563]">
+        <p className="mm-surface-subtext mt-1.5 text-sm font-medium text-[#4B5563]">
           Topics that keep me tinkering late into the evening.
         </p>
 

@@ -159,7 +159,7 @@ export default function Sidebar({ isOpen, onClose, onLogoutClick }) {
                   />
                 </svg>
               </span>
-              <span>MakeMates</span>
+              <span>MatesMake</span>
             </Link>
 
             {/* Close drawer button on mobile */}

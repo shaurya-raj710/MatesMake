@@ -2,13 +2,16 @@ import { useEffect, useState } from 'react'
 import { defaultSettings } from '../data/settingsData'
 import { SettingsContext } from './useSettings'
 
-const STORAGE_KEY = 'makemates_settings_v1'
+const STORAGE_KEY = 'matesmake_settings_v1'
+const LEGACY_STORAGE_KEY = 'makemates_settings_v1'
 
 // Safely load saved preferences from localStorage and merge with defaults
 function loadStoredSettings() {
   if (typeof window === 'undefined') return defaultSettings
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ||
+      window.localStorage.getItem(LEGACY_STORAGE_KEY)
     if (!raw) return defaultSettings
     const parsed = JSON.parse(raw)
     return {

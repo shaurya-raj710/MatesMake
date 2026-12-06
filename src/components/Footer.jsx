@@ -28,7 +28,7 @@ export default function Footer() {
                   />
                 </svg>
               </span>
-              <span>MakeMates</span>
+              <span>MatesMake</span>
             </a>
 
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
@@ -123,13 +123,13 @@ export default function Footer() {
         {/* Oversized subtle watermark wordmark */}
         <div aria-hidden="true" className="mt-12 overflow-hidden sm:mt-16">
           <p className="font-display text-center text-[clamp(3.2rem,14vw,10.5rem)] leading-none font-bold tracking-tight text-white/[0.07] select-none">
-            makemates
+            matesmake
           </p>
         </div>
 
         {/* Copyright bar */}
         <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row">
-          <p>&copy; 2026 MakeMates. Student Collaboration Platform.</p>
+          <p>&copy; 2026 MatesMake. Student Collaboration Platform.</p>
           <p>Built with React &amp; Tailwind CSS · v0.1</p>
         </div>
       </div>

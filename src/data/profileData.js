@@ -1,4 +1,4 @@
-// Sample Student Profile data for MakeMates (/app/profile).
+// Sample Student Profile data for MatesMake (/app/profile).
 // Kept separate from UI components so it is easy to read and update.
 
 export const initialProfile = {
@@ -101,8 +101,8 @@ export const studentInterests = [
 
 export const studentProjects = [
   {
-    id: 'makemates',
-    title: 'MakeMates',
+    id: 'matesmake',
+    title: 'MatesMake',
     category: 'Full Stack / Student Collaboration',
     description:
       'A platform that helps students find teammates and build projects together.',

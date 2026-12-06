@@ -1,4 +1,4 @@
-// Sample student, stats, weekly rhythm, and activity data for MakeMates v0.2 Dashboard.
+// Sample student, stats, weekly rhythm, and activity data for MatesMake v0.2 Dashboard.
 
 export const currentStudent = {
   id: 'rahul',

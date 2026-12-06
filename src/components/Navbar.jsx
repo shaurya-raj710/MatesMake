@@ -102,7 +102,7 @@ export default function Navbar({ onPreviewNotice }) {
               />
             </svg>
           </span>
-          <span>MakeMates</span>
+          <span>MatesMake</span>
         </a>
 
         {/* Desktop navigation links — only the single active link gets a pill background */}

@@ -78,11 +78,11 @@ export default function ProjectsShowcase({ projects }) {
           <div>
             <h2
               id="profile-projects-heading"
-              className="font-display text-2xl font-bold tracking-tight text-[#0F1115] sm:text-3xl"
+              className="font-display mm-surface-text text-2xl font-bold tracking-tight text-[#0F1115] sm:text-3xl"
             >
               Projects I&apos;ve Built
             </h2>
-            <p className="text-sm font-medium text-[#4B5563]">
+            <p className="mm-surface-subtext text-sm font-medium text-[#4B5563]">
               Experiments, class builds, and ideas coming to life.
             </p>
           </div>
@@ -100,7 +100,7 @@ export default function ProjectsShowcase({ projects }) {
         {projects.map((project) => (
           <article
             key={project.id}
-            className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-sm"
+            className="mm-surface-card group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-sm"
           >
             <div>
               {/* Clean flat illustrated header banner */}
@@ -121,10 +121,10 @@ export default function ProjectsShowcase({ projects }) {
               </div>
 
               <div className="p-5">
-                <h3 className="font-display text-xl font-bold text-[#0F1115]">
+                <h3 className="font-display mm-surface-text text-xl font-bold text-[#0F1115]">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed font-medium text-[#4B5563]">
+                <p className="mm-surface-subtext mt-2 text-sm leading-relaxed font-medium text-[#4B5563]">
                   {project.description}
                 </p>
               </div>
@@ -134,7 +134,7 @@ export default function ProjectsShowcase({ projects }) {
               {project.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full border border-[#E4E7EC] bg-[#F7F8FA] px-3 py-1 text-xs font-bold text-[#0F1115]"
+                  className="mm-surface-muted rounded-full border border-[#E4E7EC] bg-[#F7F8FA] px-3 py-1 text-xs font-bold text-[#0F1115]"
                 >
                   {skill}
                 </span>

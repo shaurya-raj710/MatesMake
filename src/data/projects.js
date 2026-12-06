@@ -1,4 +1,4 @@
-// Sample project data for MakeMates landing page (v0.1) and dashboard (v0.2).
+// Sample project data for MatesMake landing page (v0.1) and dashboard (v0.2).
 
 export const projectCategories = [
   'All',

@@ -91,7 +91,7 @@ export default function ThemeSelector({
           Accent Colour
         </h3>
         <p className="mm-settings-subtext mt-0.5 text-xs font-medium text-[#4B5563]">
-          Yellow is the primary MakeMates Settings highlight colour.
+          Yellow is the primary MatesMake Settings highlight colour.
         </p>
 
         <div className="mt-3 flex flex-wrap gap-3">

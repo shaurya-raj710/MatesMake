@@ -75,7 +75,7 @@ export default function Profile() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-pop fixed right-4 bottom-4 z-50 flex max-w-sm items-center justify-between gap-3 rounded-2xl border border-[#E4E7EC] bg-[#0F1115] px-4 py-3 text-xs font-bold text-white shadow-lg"
+          className="animate-pop fixed right-4 bottom-4 left-4 z-50 mx-auto flex max-w-sm items-center justify-between gap-3 rounded-2xl border border-[#E4E7EC] bg-[#0F1115] px-4 py-3 text-xs font-bold text-white shadow-lg sm:left-auto"
         >
           <span>{saveMessage}</span>
           <button

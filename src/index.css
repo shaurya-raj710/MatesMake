@@ -81,7 +81,8 @@ html[data-theme="dark"] .mm-app-shell {
 
 html[data-theme="dark"] .mm-app-shell aside,
 html[data-theme="dark"] .mm-app-shell header,
-html[data-theme="dark"] .mm-settings-card {
+html[data-theme="dark"] .mm-settings-card,
+html[data-theme="dark"] .mm-surface-card {
   background-color: #15171c !important;
   border-color: #2a2e38 !important;
   color: #f9fafb !important;
@@ -104,18 +105,26 @@ html[data-theme="dark"] .mm-app-shell aside[aria-label="Settings sections"] butt
   color: #ffffff !important;
 }
 
-html[data-theme="dark"] .mm-settings-muted {
+html[data-theme="dark"] .mm-settings-muted,
+html[data-theme="dark"] .mm-surface-muted {
   background-color: #1e2128 !important;
   border-color: #2a2e38 !important;
   color: #f9fafb !important;
 }
 
-html[data-theme="dark"] .mm-settings-text {
+html[data-theme="dark"] .mm-settings-text,
+html[data-theme="dark"] .mm-surface-text {
   color: #f9fafb !important;
 }
 
-html[data-theme="dark"] .mm-settings-subtext {
+html[data-theme="dark"] .mm-settings-subtext,
+html[data-theme="dark"] .mm-surface-subtext {
   color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"][data-accent="black"] .mm-settings-card button[aria-pressed="true"],
+html[data-theme="dark"][data-accent="black"] .mm-settings-card button.ring-1 {
+  border-color: #64748b !important;
 }
 
 html[data-theme="dark"] .mm-app-shell input,
@@ -219,8 +228,20 @@ html[data-reduce-motion="true"] *::after {
   }
 }
 
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-enter,
-.animate-pop {
+.animate-pop,
+.animate-panel {
   opacity: 1;
 }
 
@@ -231,6 +252,10 @@ html[data-reduce-motion="true"] *::after {
 
   .animate-pop {
     animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-panel {
+    animation: panelEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .animate-delay-1 {

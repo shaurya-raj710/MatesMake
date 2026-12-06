@@ -1,4 +1,4 @@
-// Sample options and defaults for the MakeMates Settings page
+// Sample options and defaults for the MatesMake Settings page
 
 export const settingsNavSections = [
   { id: 'account', label: 'Account' },
@@ -188,12 +188,12 @@ export const notificationOptions = [
   {
     key: 'teammateRecommendations',
     label: 'New teammate recommendations',
-    description: 'Get suggestions when students with matching skills join MakeMates.',
+    description: 'Get suggestions when students with matching skills join MatesMake.',
   },
   {
     key: 'platformAnnouncements',
     label: 'Platform announcements',
-    description: 'Hear about new MakeMates releases, features, and campus events.',
+    description: 'Hear about new MatesMake releases, features, and campus events.',
   },
 ];
 
@@ -201,7 +201,7 @@ export const privacyOptions = [
   {
     key: 'profileVisible',
     label: 'Make profile visible to other students',
-    description: 'Allow fellow students to find your profile across MakeMates.',
+    description: 'Allow fellow students to find your profile across MatesMake.',
   },
   {
     key: 'showSkills',
@@ -250,7 +250,7 @@ export const helpSupportItems = [
   {
     id: 'faq',
     title: 'Frequently Asked Questions',
-    description: 'Learn how MakeMates matching, teams, and profiles work.',
+    description: 'Learn how MatesMake matching, teams, and profiles work.',
   },
   {
     id: 'report',
@@ -260,11 +260,11 @@ export const helpSupportItems = [
   {
     id: 'contact',
     title: 'Contact Support',
-    description: 'Reach out to the MakeMates team for student feedback.',
+    description: 'Reach out to the MatesMake team for student feedback.',
   },
   {
     id: 'about',
-    title: 'About MakeMates',
+    title: 'About MatesMake',
     description: 'Version 0.2 — Built to help students find people and build ideas.',
   },
   {

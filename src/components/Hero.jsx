@@ -10,7 +10,7 @@ export default function Hero() {
             <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
             <span>Student Collaboration Platform</span>
           </div>
-          <span className="hidden sm:inline">MakeMates v0.1 — Campus &amp; Online</span>
+          <span className="hidden sm:inline">MatesMake v0.1 — Campus &amp; Online</span>
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-[#E62E2D] motion-safe:animate-pulse" />
             <span>Open for Builders</span>
@@ -48,7 +48,7 @@ export default function Hero() {
           {/* Short platform description + CTA buttons */}
           <div className="animate-enter animate-delay-2 mt-8 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <p className="max-w-xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-              MakeMates helps students discover compatible teammates based on
+              MatesMake helps students discover compatible teammates based on
               skills, interests, and availability—so your side project ideas turn
               into fun collaborations, real prototypes, and shared wins.
             </p>

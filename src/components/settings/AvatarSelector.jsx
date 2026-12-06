@@ -7,9 +7,11 @@ export function IllustratedAvatar({ avatar, size = 'md' }) {
   const sizeClass =
     size === 'sm'
       ? 'h-9 w-9 rounded-xl'
-      : size === 'lg'
-        ? 'h-20 w-20 rounded-2xl'
-        : 'h-16 w-16 rounded-2xl'
+      : size === 'xl'
+        ? 'h-28 w-28 rounded-2xl sm:h-32 sm:w-32'
+        : size === 'lg'
+          ? 'h-20 w-20 rounded-2xl'
+          : 'h-16 w-16 rounded-2xl'
 
   return (
     <div

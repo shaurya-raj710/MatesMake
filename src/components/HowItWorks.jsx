@@ -43,7 +43,7 @@ export default function HowItWorks() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-white/90 sm:text-lg">
               Finding project friends shouldn&apos;t depend on luck or
-              last-minute group chats. Here is how MakeMates brings student
+              last-minute group chats. Here is how MatesMake brings student
               builders together.
             </p>
           </div>

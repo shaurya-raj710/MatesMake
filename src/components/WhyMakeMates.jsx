@@ -45,7 +45,7 @@ export default function WhyMakeMates() {
             <Reveal>
               <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.08em] text-[#4B5563] uppercase">
                 <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
-                <span>Why MakeMates</span>
+                <span>Why MatesMake</span>
               </div>
 
               <h2 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-[#0F1115] sm:text-5xl">
@@ -54,7 +54,7 @@ export default function WhyMakeMates() {
 
               <p className="mt-4 text-base leading-relaxed text-[#4B5563]">
                 Great student ideas often stay on paper because finding the
-                right friends to build with feels hard. MakeMates makes
+                right friends to build with feels hard. MatesMake makes
                 collaboration approachable and fun from semester one.
               </p>
 

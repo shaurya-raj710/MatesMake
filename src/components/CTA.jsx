@@ -28,7 +28,7 @@ export default function CTA({ onPreviewNotice }) {
                 onClick={() => onPreviewNotice && onPreviewNotice('Sign Up')}
                 className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-white py-2 pr-2 pl-5 text-sm font-medium text-[#0F1115] transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
               >
-                <span>Join MakeMates</span>
+                <span>Join MatesMake</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E62E2D] text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4">
                     <path
@@ -52,10 +52,10 @@ export default function CTA({ onPreviewNotice }) {
 
             <div className="mt-10 border-t border-white/25 pt-5">
               <p className="text-[11px] font-semibold tracking-[0.08em] text-white/80 uppercase">
-                MakeMates v0.1 Preview
+                MatesMake v0.1 Preview
               </p>
               <p className="mt-1 text-base font-medium text-white">
-                hello@makemates.dev
+                hello@matesmake.dev
               </p>
             </div>
           </div>

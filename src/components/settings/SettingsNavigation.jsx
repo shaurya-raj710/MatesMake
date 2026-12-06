@@ -65,10 +65,10 @@ export default function SettingsNavigation({
                 type="button"
                 onClick={() => onSelectSection(section.id)}
                 aria-current={isSelected ? 'page' : undefined}
-                className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-colors ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition-all duration-150 ${
                   isSelected
                     ? 'bg-[var(--mm-accent-soft)] text-[#0F1115] ring-1 ring-[var(--mm-accent)]'
-                    : 'mm-settings-subtext text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#0F1115]'
+                    : 'mm-settings-subtext text-[#4B5563] hover:translate-x-0.5 hover:bg-[#F3F4F6] hover:text-[#0F1115]'
                 }`}
               >
                 <span>{section.label}</span>

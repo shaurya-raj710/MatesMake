@@ -25,7 +25,7 @@ function getPageTitle(pathname) {
     case '/app/settings':
       return 'Settings'
     default:
-      return 'MakeMates'
+      return 'MatesMake'
   }
 }
 
@@ -103,7 +103,7 @@ export default function AppLayout() {
 
               <div>
                 <p className="mm-settings-subtext text-[11px] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">
-                  MakeMates / {pageTitle}
+                  MatesMake / {pageTitle}
                 </p>
                 <h1 className="font-display mm-settings-text text-lg font-semibold tracking-tight text-[#0F1115] sm:text-xl">
                   {pageTitle}
@@ -142,7 +142,7 @@ export default function AppLayout() {
                 type="button"
                 onClick={() =>
                   setPreviewNotice(
-                    'Notifications are visual placeholders in MakeMates v0.2.'
+                    'Notifications are visual placeholders in MatesMake v0.2.'
                   )
                 }
                 aria-label="Notifications"
@@ -205,7 +205,7 @@ export default function AppLayout() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-pop fixed right-4 bottom-4 z-50 flex max-w-sm items-center justify-between gap-3 rounded-2xl bg-[#0F1115] px-4 py-3 text-xs text-white shadow-lg"
+          className="animate-pop fixed right-4 bottom-4 left-4 z-50 mx-auto flex max-w-sm items-center justify-between gap-3 rounded-2xl bg-[#0F1115] px-4 py-3 text-xs text-white shadow-lg sm:left-auto"
         >
           <span>{previewNotice}</span>
           <button

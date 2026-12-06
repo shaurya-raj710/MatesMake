@@ -187,7 +187,7 @@ export function PrivacyPanel({ privacy, onUpdatePrivacy, onSave }) {
   return (
     <SettingsSection
       title="Privacy"
-      description="Decide what other MakeMates students can view on your profile."
+      description="Decide what other MatesMake students can view on your profile."
       onSave={onSave}
     >
       <div className="space-y-4">
@@ -344,7 +344,7 @@ export function AccessibilityPanel({ accessibility, onUpdateAccessibility, onSav
   return (
     <SettingsSection
       title="Accessibility"
-      description="Tune motion, text size, contrast, and focus visibility to make MakeMates comfortable."
+      description="Tune motion, text size, contrast, and focus visibility to make MatesMake comfortable."
       onSave={onSave}
     >
       <div className="space-y-4">
@@ -385,7 +385,7 @@ export function HelpSupportPanel({ onSupportClick }) {
   return (
     <SettingsSection
       title="Help & Support"
-      description="Documentation, policies, and feedback placeholders for MakeMates v0.2."
+      description="Documentation, policies, and feedback placeholders for MatesMake v0.2."
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {helpSupportItems.map((item) => (
