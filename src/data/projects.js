@@ -1,5 +1,4 @@
-// Sample project data for MakeMates v0.1 landing page.
-// Friendly student-led ideas without rigid job titles or hour requirements.
+// Sample project data for MakeMates landing page (v0.1) and dashboard (v0.2).
 
 export const projectCategories = [
   'All',
@@ -75,5 +74,45 @@ export const featuredProjects = [
     skills: ['TensorFlow.js', 'WebRTC', 'Tailwind CSS', 'Accessibility'],
     matesJoined: '2 mates building',
     vibe: 'Social Impact',
+  },
+];
+
+// Recommended projects shown on the v0.2 Student Dashboard
+export const recommendedProjects = [
+  {
+    id: 'ai-study-assistant',
+    title: 'AI Study Assistant',
+    category: 'Artificial Intelligence',
+    description:
+      'A smart study companion that helps students organize and understand their learning materials.',
+    skills: ['Python', 'Machine Learning', 'React'],
+    teamMembers: 3,
+    status: 'Looking for teammates',
+    accentBg: 'bg-[#EFF2FF]',
+    accentText: 'text-[#1F3EFF]',
+  },
+  {
+    id: 'smart-expense-tracker',
+    title: 'Smart Expense Tracker',
+    category: 'Web Development',
+    description:
+      'A simple application to help students manage and track their daily expenses.',
+    skills: ['JavaScript', 'React', 'CSS'],
+    teamMembers: 2,
+    status: 'Looking for teammates',
+    accentBg: 'bg-[#FFF1E8]',
+    accentText: 'text-[#E05319]',
+  },
+  {
+    id: 'campus-connect',
+    title: 'Campus Connect',
+    category: 'Social Platform',
+    description:
+      'A platform that helps students discover events, communities and activities on campus.',
+    skills: ['HTML', 'CSS', 'JavaScript'],
+    teamMembers: 4,
+    status: 'Looking for teammates',
+    accentBg: 'bg-[#ECF7FB]',
+    accentText: 'text-[#177E9F]',
   },
 ];
