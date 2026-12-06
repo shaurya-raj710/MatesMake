@@ -40,6 +40,18 @@
     outline: 2px solid #2563eb;
     outline-offset: 3px;
   }
+
+  /* Contain scroll inside native modal dialogs */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(15, 17, 21, 0.45);
+    backdrop-filter: blur(2px);
+  }
 }
 
 /* Crisp, snappy entrance motions (compositor-only opacity + transform) */

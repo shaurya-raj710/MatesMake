@@ -44,9 +44,11 @@ export default function StudentAvatar({ variant = 'rahul', size = 'md' }) {
   const sizeClass =
     size === 'sm'
       ? 'h-9 w-9 rounded-xl'
-      : size === 'lg'
-        ? 'h-16 w-16 rounded-2xl'
-        : 'h-14 w-14 rounded-2xl'
+      : size === 'xl'
+        ? 'h-28 w-28 rounded-2xl sm:h-32 sm:w-32'
+        : size === 'lg'
+          ? 'h-16 w-16 rounded-2xl'
+          : 'h-14 w-14 rounded-2xl'
 
   return (
     <div
