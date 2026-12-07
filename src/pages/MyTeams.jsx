@@ -4,6 +4,7 @@ import CreateTeamModal from '../components/teams/CreateTeamModal'
 import TeamCard from '../components/teams/TeamCard'
 import TeamInvitationsPanel from '../components/teams/TeamInvitationsPanel'
 import TeamOverviewStrip from '../components/teams/TeamOverviewStrip'
+import '../components/teams/myTeams.css'
 import { useTeams } from '../context/useTeams'
 import { teamFilterTabs } from '../data/teamsData'
 
@@ -30,7 +31,7 @@ const emptyFilterCopy = {
   },
 }
 
-// My Teams hub for managing teams, filtering by status, creating teams, and handling invitations
+// Redesigned My Teams workspace scoped locally without affecting global layout or styling
 export default function MyTeams() {
   const { teams, invitations, createTeam, acceptInvitation, declineInvitation } =
     useTeams()
@@ -75,7 +76,7 @@ export default function MyTeams() {
     if (invite) {
       setFeedback({
         tone: 'success',
-        message: `You joined ${invite.teamName} as ${invite.invitedRole}.`,
+        message: `Joined ${invite.teamName} as ${invite.invitedRole}.`,
       })
     }
   }
@@ -94,41 +95,55 @@ export default function MyTeams() {
   const currentEmpty = emptyFilterCopy[activeTab] || emptyFilterCopy.all
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-8 pb-12">
-      {/* Page Header */}
-      <header className="animate-enter flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <p className="mm-surface-subtext font-mono text-[11px] font-bold tracking-[0.14em] text-[#78716C] uppercase">
-            MatesMake / Collaboration Hub
-          </p>
-          <h1 className="mm-surface-text mt-1 font-display text-3xl font-extrabold tracking-tight text-[#161513] sm:text-4xl">
-            My Teams
-          </h1>
-          <p className="mm-surface-subtext mt-1.5 max-w-2xl text-sm font-medium leading-relaxed text-[#4B4842] sm:text-base">
-            Your people, your projects, your progress. Everything you&apos;re building together, in one place.
-          </p>
-        </div>
+    <div className="teams-scope mx-auto max-w-[1200px] space-y-8 pb-12">
+      {/* Redesigned Page Header with Subtle Geometric Accents */}
+      <header className="teams-hero teams-reveal relative overflow-hidden rounded-2xl border border-[#DED7CA] bg-[#FCFBF7] px-5 py-6 shadow-[0_2px_12px_rgba(22,21,19,0.04)] sm:px-7 sm:py-7">
+        {/* Flat decorative background accents */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-10 -right-8 hidden h-40 w-40 rounded-full bg-[#EDE9FE]/80 sm:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-14 right-24 hidden h-16 w-16 rounded-full bg-[#FEF3C7] sm:block"
+        />
 
-        <button
-          type="button"
-          onClick={() => setIsCreateOpen(true)}
-          className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-[#FACC15] px-4 py-2.5 text-sm font-extrabold text-[#161513] shadow-[0_1px_2px_rgba(22,21,19,0.08)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#EAB308] sm:self-auto"
-        >
-          <svg
-            className="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        <div className="relative flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E2DCD0] bg-[#FEF3C7] px-3 py-1 text-xs font-bold text-[#854D0E]">
+              <span className="h-2 w-2 rounded-full bg-[#EAB308]" aria-hidden="true" />
+              <span>Team Workspace</span>
+            </div>
+
+            <h1 className="mm-surface-text teams-display mt-3 text-3xl font-extrabold leading-tight text-[#161513] sm:text-[2.35rem]">
+              My Teams
+            </h1>
+            <p className="mm-surface-subtext mt-1.5 text-sm font-medium leading-relaxed text-[#4B4842] sm:text-base">
+              Your people, your projects, your progress. Everything you&apos;re building together, in one place.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsCreateOpen(true)}
+            className="teams-cta-btn inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-[#FACC15] px-5 py-2.5 text-sm font-extrabold text-[#161513] sm:self-auto"
           >
-            <path d="M12 5v14" />
-            <path d="M5 12h14" />
-          </svg>
-          <span>Create Team</span>
-        </button>
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+            <span>Create Team</span>
+          </button>
+        </div>
       </header>
 
       {/* Action Feedback Toast */}
@@ -136,46 +151,54 @@ export default function MyTeams() {
         <div
           role="status"
           aria-live="polite"
-          className={`animate-pop flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-bold ${
+          className={`teams-reveal flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-bold shadow-sm ${
             feedback.tone === 'success'
-              ? 'border-[#BBF7D0] bg-[#DCFCE7] text-[#166534]'
-              : 'mm-surface-card mm-surface-text border-[#E2DCD0] text-[#161513]'
+              ? 'border-[#A7F3D0] bg-[#D1FAE5] text-[#065F46]'
+              : 'mm-surface-card mm-surface-text border-[#DED7CA] bg-[#FCFBF7] text-[#161513]'
           }`}
         >
-          <span>{feedback.message}</span>
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                feedback.tone === 'success' ? 'bg-[#059669]' : 'bg-[#78716C]'
+              }`}
+            />
+            <span>{feedback.message}</span>
+          </div>
           <button
             type="button"
             onClick={() => setFeedback(null)}
             aria-label="Dismiss notification"
-            className="rounded-lg px-2 py-0.5 text-xs font-extrabold opacity-75 hover:opacity-100"
+            className="rounded-lg px-2 py-0.5 text-xs font-extrabold opacity-75 transition-opacity hover:opacity-100"
           >
             Dismiss
           </button>
         </div>
       )}
 
-      {/* Compact Overview Metrics */}
+      {/* Redesigned Overview Statistics */}
       <TeamOverviewStrip teams={teams} invitations={invitations} />
 
       {/* Team Filter Navigation + Team Cards Grid */}
       <section aria-labelledby="teams-list-heading" className="space-y-5">
-        <div className="flex flex-col justify-between gap-3 border-b border-[#E2DCD0] pb-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#DED7CA] pb-4 md:flex-row md:items-end">
           <div>
             <h2
               id="teams-list-heading"
-              className="mm-surface-text font-display text-xl font-extrabold tracking-tight text-[#161513]"
+              className="mm-surface-text teams-display text-xl font-extrabold text-[#161513] sm:text-2xl"
             >
               Your Squads
             </h2>
-            <p className="mm-surface-subtext text-xs font-medium text-[#5C5852]">
-              Switch between active builds, recruiting squads, and completed projects.
+            <p className="mm-surface-subtext mt-0.5 text-sm font-medium text-[#5C5852]">
+              Switch between active builds, recruiting teams, and shipped projects.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter teams by status"
-            className="mm-surface-card inline-flex flex-wrap gap-1.5 rounded-xl border border-[#E2DCD0] p-1"
+            className="mm-surface-card teams-tablist inline-flex flex-wrap items-center gap-1 rounded-2xl border border-[#DED7CA] bg-[#FCFBF7] p-1.5 shadow-[0_1px_4px_rgba(22,21,19,0.03)]"
           >
             {teamFilterTabs.map((tab) => {
               const isSelected = activeTab === tab.id
@@ -186,16 +209,17 @@ export default function MyTeams() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  data-active={isSelected ? 'true' : 'false'}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-bold transition-all duration-150 ${
+                  className={`teams-tab inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors duration-150 ${
                     isSelected
-                      ? 'bg-[#161513] text-white shadow-sm'
+                      ? 'bg-[#161513] text-white'
                       : 'mm-surface-subtext text-[#4B4842] hover:bg-[#EFEAE0] hover:text-[#161513]'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`rounded-md px-1.5 py-0.2 font-mono text-[11px] font-bold ${
+                    className={`teams-num rounded-md px-1.5 py-0.5 text-[11px] font-extrabold ${
                       isSelected
                         ? 'bg-[#FACC15] text-[#161513]'
                         : 'bg-[#EFEAE0] text-[#5C5852]'
@@ -210,14 +234,14 @@ export default function MyTeams() {
         </div>
 
         {filteredTeams.length === 0 ? (
-          <div className="mm-surface-card animate-panel rounded-2xl border border-dashed border-[#D6CFC2] px-6 py-12 text-center">
+          <div className="mm-surface-card teams-reveal rounded-2xl border border-dashed border-[#D6CFC2] bg-[#FCFBF7] px-6 py-12 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E2DCD0] bg-[#FEF3C7] text-[#161513]">
               <svg
                 className="h-5 w-5"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="2.1"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -228,10 +252,10 @@ export default function MyTeams() {
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </div>
-            <h3 className="mm-surface-text mt-3 font-display text-lg font-bold text-[#161513]">
+            <h3 className="mm-surface-text teams-display mt-3 text-lg font-extrabold text-[#161513]">
               {currentEmpty.title}
             </h3>
-            <p className="mm-surface-subtext mx-auto mt-1 max-w-md text-sm text-[#4B4842]">
+            <p className="mm-surface-subtext mx-auto mt-1 max-w-md text-sm font-medium text-[#4B4842]">
               {currentEmpty.description}
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -247,21 +271,24 @@ export default function MyTeams() {
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen(true)}
-                  className="rounded-xl bg-[#FACC15] px-4 py-2 text-xs font-extrabold text-[#161513] hover:bg-[#EAB308]"
+                  className="teams-cta-btn rounded-xl bg-[#FACC15] px-4 py-2 text-xs font-extrabold text-[#161513]"
                 >
                   Create Your First Team
                 </button>
               )}
               <Link
                 to="/app/projects"
-                className="mm-surface-muted mm-surface-text rounded-xl border border-[#D6CFC2] px-4 py-2 text-xs font-bold text-[#161513] hover:border-[#161513]"
+                className="mm-surface-muted mm-surface-text rounded-xl border border-[#D6CFC2] bg-[#F5F2EB] px-4 py-2 text-xs font-bold text-[#161513] transition-colors hover:border-[#161513]"
               >
                 Browse Projects
               </Link>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div
+            key={activeTab}
+            className="grid grid-cols-1 gap-5 md:grid-cols-2"
+          >
             {filteredTeams.map((team, index) => (
               <TeamCard key={team.id} team={team} index={index} />
             ))}

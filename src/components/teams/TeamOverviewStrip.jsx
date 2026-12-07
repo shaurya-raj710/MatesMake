@@ -1,4 +1,4 @@
-// Compact Team Overview strip displaying key workspace team metrics
+// Redesigned Team Overview cards with distinct soft accents and strong tabular numerals
 export default function TeamOverviewStrip({ teams, invitations }) {
   const totalTeams = teams.length
   const activeProjects = teams.filter(
@@ -15,62 +15,100 @@ export default function TeamOverviewStrip({ teams, invitations }) {
     {
       label: 'Total Teams',
       value: totalTeams,
-      dotClass: 'bg-[#161513]',
-      note: 'Joined & created',
+      detail: 'Joined & created',
+      chipBg: 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
+      dotColor: '#EAB308',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
     },
     {
       label: 'Active Projects',
       value: activeProjects,
-      dotClass: 'bg-[#16A34A]',
-      note: 'In progress or recruiting',
+      detail: 'Shipping & recruiting',
+      chipBg: 'bg-[#D1FAE5] text-[#065F46] border-[#A7F3D0]',
+      dotColor: '#059669',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+        </svg>
+      ),
     },
     {
-      label: 'Total Collaborators',
+      label: 'Team Members',
       value: uniqueMembers,
-      dotClass: 'bg-[#FACC15]',
-      note: 'Across your teams',
+      detail: 'Unique student mates',
+      chipBg: 'bg-[#EDE9FE] text-[#5B21B6] border-[#DDD6FE]',
+      dotColor: '#7C3AED',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M20 21a8 8 0 0 0-16 0" />
+        </svg>
+      ),
     },
     {
       label: 'Pending Invitations',
       value: pendingInvitations,
-      dotClass: pendingInvitations > 0 ? 'bg-[#EA580C]' : 'bg-[#A8A29E]',
-      note: pendingInvitations > 0 ? 'Waiting for reply' : 'All caught up',
+      detail: pendingInvitations > 0 ? 'Waiting for reply' : 'All caught up',
+      chipBg:
+        pendingInvitations > 0
+          ? 'bg-[#FFEDD5] text-[#9A3412] border-[#FED7AA]'
+          : 'bg-[#F5F2EB] text-[#5C5852] border-[#E2DCD0]',
+      dotColor: pendingInvitations > 0 ? '#EA580C' : '#A8A29E',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      ),
     },
   ]
 
   return (
     <section
-      aria-label="Team overview"
-      className="mm-surface-card animate-enter rounded-2xl border border-[#E2DCD0] shadow-[0_1px_2px_rgba(22,21,19,0.04)]"
+      aria-label="Team overview statistics"
+      className="grid grid-cols-2 gap-3.5 lg:grid-cols-4"
     >
-      <div className="grid grid-cols-2 divide-y divide-[#E2DCD0] sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-        {metrics.map((metric, index) => (
-          <div
-            key={metric.label}
-            className={`flex min-w-0 items-center justify-between gap-2 px-3.5 py-3 sm:gap-3 sm:px-5 sm:py-3.5 ${
-              index % 2 === 1 ? 'border-l border-[#E2DCD0] lg:border-l-0' : ''
-            } ${index >= 2 ? 'sm:border-t sm:border-[#E2DCD0] lg:border-t-0' : ''}`}
-          >
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <span
-                  aria-hidden="true"
-                  className={`h-2 w-2 shrink-0 rounded-full ${metric.dotClass}`}
-                />
-                <p className="mm-surface-subtext truncate text-[11px] font-semibold text-[#4B4842] sm:text-xs">
-                  {metric.label}
-                </p>
-              </div>
-              <p className="mt-0.5 truncate pl-3.5 text-[10px] font-medium text-[#78716C] sm:pl-4 sm:text-[11px]">
-                {metric.note}
-              </p>
-            </div>
-            <span className="mm-surface-text shrink-0 font-mono text-xl font-bold tracking-tight text-[#161513] sm:text-2xl">
-              {String(metric.value).padStart(2, '0')}
+      {metrics.map((metric, index) => (
+        <div
+          key={metric.label}
+          style={{ animationDelay: `${index * 45}ms` }}
+          className="mm-surface-card teams-card teams-reveal flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-[#DED7CA] bg-[#FCFBF7] p-4 sm:p-5"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <span
+              className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border ${metric.chipBg}`}
+            >
+              {metric.icon}
             </span>
+            <span
+              aria-hidden="true"
+              className="mt-1 h-2 w-2 shrink-0 rounded-full"
+              style={{ backgroundColor: metric.dotColor }}
+            />
           </div>
-        ))}
-      </div>
+
+          <div className="min-w-0">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="mm-surface-text teams-num text-[1.9rem] font-extrabold leading-none text-[#161513] sm:text-[2.15rem]">
+                {String(metric.value).padStart(2, '0')}
+              </span>
+            </div>
+            <p className="mm-surface-text mt-2 truncate text-[13px] font-bold text-[#161513] sm:text-sm">
+              {metric.label}
+            </p>
+            <p className="mm-surface-subtext mt-0.5 truncate text-[11px] font-medium text-[#6B655D] sm:text-xs">
+              {metric.detail}
+            </p>
+          </div>
+        </div>
+      ))}
     </section>
   )
 }

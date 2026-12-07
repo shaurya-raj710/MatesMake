@@ -1,62 +1,90 @@
 import { Link } from 'react-router-dom'
 import { avatarCollection } from '../../data/settingsData'
 import { IllustratedAvatar } from '../settings/AvatarSelector'
+import { getTeamAccentTheme } from './teamThemes'
 
-// Pending team invitations list with Accept / Decline actions and empty state
+// Redesigned pending team invitations panel with warm studio hierarchy and smooth action feedback
 export default function TeamInvitationsPanel({
   invitations,
   onAccept,
   onDecline,
 }) {
   return (
-    <section aria-labelledby="team-invitations-heading" className="animate-enter">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <section aria-labelledby="team-invitations-heading" className="teams-reveal space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h2
               id="team-invitations-heading"
-              className="mm-surface-text font-display text-xl font-extrabold tracking-tight text-[#161513]"
+              className="mm-surface-text teams-display text-xl font-extrabold text-[#161513] sm:text-2xl"
             >
               Team Invitations
             </h2>
-            <span className="inline-flex items-center rounded-full border border-[#E2DCD0] bg-[#FEF3C7] px-2.5 py-0.5 font-mono text-xs font-bold text-[#92400E]">
-              {invitations.length} pending
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-bold ${
+                invitations.length > 0
+                  ? 'border-[#FED7AA] bg-[#FFEDD5] text-[#9A3412]'
+                  : 'border-[#E2DCD0] bg-[#F5F2EB] text-[#5C5852]'
+              }`}
+            >
+              <span className="teams-num font-extrabold">{invitations.length}</span>
+              <span>pending</span>
             </span>
           </div>
-          <p className="mm-surface-subtext mt-0.5 text-sm text-[#4B4842]">
-            Invitations from fellow students inviting you to collaborate on their build.
+          <p className="mm-surface-subtext mt-1 text-sm font-medium text-[#5C5852]">
+            Invitations from student founders asking you to collaborate on their build.
           </p>
         </div>
       </div>
 
       {invitations.length === 0 ? (
-        <div className="mm-surface-card rounded-2xl border border-dashed border-[#D6CFC2] px-6 py-8 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E2DCD0] bg-[#FEF9C3] text-[#161513]">
+        <div className="mm-surface-card relative overflow-hidden rounded-2xl border border-dashed border-[#D6CFC2] bg-[#FCFBF7] px-6 py-9 text-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none mx-auto mb-3 flex w-fit items-center justify-center gap-2"
+          >
+            <span className="h-2.5 w-2.5 rounded-full bg-[#DDD6FE]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E2DCD0] bg-[#FEF3C7] text-[#161513]">
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <span className="h-2.5 w-2.5 rounded-full bg-[#A7F3D0]" />
+          </div>
+
+          <h3 className="mm-surface-text teams-display text-base font-extrabold text-[#161513]">
+            No pending team invitations
+          </h3>
+          <p className="mm-surface-subtext mx-auto mt-1 max-w-md text-sm font-medium text-[#5C5852]">
+            You&apos;ve replied to all current invites. Browse open student projects if you&apos;d like to join a new squad.
+          </p>
+          <Link
+            to="/app/projects"
+            className="teams-cta-btn mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#FACC15] px-4 py-2 text-xs font-extrabold text-[#161513]"
+          >
+            <span>Explore Projects</span>
             <svg
-              className="h-5 w-5"
+              className="h-3.5 w-3.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="2.4"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <rect width="20" height="16" x="2" y="4" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
             </svg>
-          </div>
-          <h3 className="mm-surface-text mt-3 font-display text-base font-bold text-[#161513]">
-            No pending team invitations
-          </h3>
-          <p className="mm-surface-subtext mx-auto mt-1 max-w-md text-sm text-[#4B4842]">
-            You have responded to every team invite. Browse open student ideas if you want to join another team.
-          </p>
-          <Link
-            to="/app/projects"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#161513] bg-[#FACC15] px-4 py-2 text-xs font-bold text-[#161513] transition-transform duration-150 hover:-translate-y-0.5"
-          >
-            Explore Projects
           </Link>
         </div>
       ) : (
@@ -65,45 +93,66 @@ export default function TeamInvitationsPanel({
             const avatar =
               avatarCollection.find((item) => item.id === invite.inviterAvatarId) ||
               avatarCollection[0]
+            const accent = getTeamAccentTheme(invite.category)
 
             return (
               <article
                 key={invite.id}
-                style={{ animationDelay: `${index * 45}ms` }}
-                className="mm-surface-card animate-enter flex flex-col justify-between gap-4 rounded-2xl border border-[#E2DCD0] p-5 transition-all duration-200 hover:border-[#C7BFB0]"
+                style={{ animationDelay: `${index * 55}ms` }}
+                className="mm-surface-card teams-card teams-reveal relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl border border-[#DED7CA] bg-[#FCFBF7] p-5"
               >
-                <div>
+                {/* Left Accent Strip */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-0 left-0 w-1.5"
+                  style={{ backgroundColor: accent.topBar }}
+                />
+
+                <div className="pl-2">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <span className="mm-surface-subtext text-xs font-semibold text-[#5C5852]">
-                        {invite.category} · {invite.collaborationType}
-                      </span>
-                      <h3 className="mm-surface-text mt-0.5 font-display text-lg font-extrabold text-[#161513]">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold ${accent.badge}`}
+                        >
+                          {invite.category}
+                        </span>
+                        <span className="mm-surface-subtext text-xs font-semibold text-[#5C5852]">
+                          {invite.collaborationType}
+                        </span>
+                      </div>
+                      <h3 className="mm-surface-text teams-display mt-2 text-lg font-extrabold text-[#161513]">
                         {invite.teamName}
                       </h3>
-                      <p className="text-sm font-semibold text-[#4B4842]">
-                        Project: <span className="mm-surface-text text-[#161513]">{invite.projectName}</span>
+                      <p className="text-sm font-medium text-[#5C5852]">
+                        Project:{' '}
+                        <span className="mm-surface-text font-bold text-[#161513]">
+                          {invite.projectName}
+                        </span>
                       </p>
                     </div>
-                    <span className="mm-surface-muted mm-surface-subtext rounded-lg border border-[#E2DCD0] px-2.5 py-1 font-mono text-[11px] font-medium text-[#5C5852]">
+                    <span className="mm-surface-muted mm-surface-subtext shrink-0 rounded-lg border border-[#E2DCD0] bg-[#F5F2EB] px-2.5 py-1 text-xs font-semibold text-[#5C5852]">
                       {invite.invitedAt}
                     </span>
                   </div>
 
-                  <p className="mm-surface-subtext mt-2.5 text-sm leading-relaxed text-[#4B4842]">
+                  <p className="mm-surface-subtext mt-2.5 text-sm font-medium leading-relaxed text-[#4B4842]">
                     {invite.description}
                   </p>
                 </div>
 
-                <div className="flex flex-col gap-3 border-t border-[#E2DCD0] pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 border-t border-[#E8E2D5] pl-2 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-2.5">
                     <IllustratedAvatar avatar={avatar} size="sm" />
-                    <div>
-                      <p className="mm-surface-text text-xs font-bold text-[#161513]">
+                    <div className="min-w-0">
+                      <p className="mm-surface-text truncate text-xs font-bold text-[#161513]">
                         Invited by {invite.invitedBy}
                       </p>
-                      <p className="mm-surface-subtext text-xs font-medium text-[#5C5852]">
-                        Role offered: <span className="font-semibold">{invite.invitedRole}</span>
+                      <p className="mm-surface-subtext truncate text-xs font-medium text-[#5C5852]">
+                        Role:{' '}
+                        <span className="mm-surface-text font-bold text-[#161513]">
+                          {invite.invitedRole}
+                        </span>
                       </p>
                     </div>
                   </div>
@@ -112,14 +161,14 @@ export default function TeamInvitationsPanel({
                     <button
                       type="button"
                       onClick={() => onDecline(invite.id)}
-                      className="mm-surface-muted mm-surface-text rounded-xl border border-[#D6CFC2] px-3.5 py-2 text-xs font-bold text-[#4B4842] transition-colors hover:border-[#161513] hover:text-[#161513]"
+                      className="mm-surface-muted mm-surface-text rounded-xl border border-[#D6CFC2] bg-[#F5F2EB] px-3.5 py-2 text-xs font-bold text-[#4B4842] transition-all duration-150 hover:border-[#161513] hover:text-[#161513] active:scale-[0.98]"
                     >
                       Decline
                     </button>
                     <button
                       type="button"
                       onClick={() => onAccept(invite.id)}
-                      className="rounded-xl bg-[#FACC15] px-4 py-2 text-xs font-extrabold text-[#161513] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#EAB308]"
+                      className="teams-cta-btn rounded-xl bg-[#FACC15] px-4 py-2 text-xs font-extrabold text-[#161513]"
                     >
                       Accept Invite
                     </button>

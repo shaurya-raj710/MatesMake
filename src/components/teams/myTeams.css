@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* Scoped exclusively to My Teams and Team Details pages */
+.teams-scope {
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+}
+
+.teams-display {
+  font-family: "Archivo", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.028em;
+}
+
+.teams-num {
+  font-family: "Archivo", system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Tactile studio CTA button */
+.teams-cta-btn {
+  border: 1.5px solid #161513;
+  box-shadow: 0 3px 0 #161513;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease;
+}
+
+.teams-cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #161513;
+}
+
+.teams-cta-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #161513;
+}
+
+/* Gentle card depth and hover lift */
+.teams-card {
+  box-shadow:
+    0 2px 10px rgba(22, 21, 19, 0.04),
+    0 1px 2px rgba(22, 21, 19, 0.03);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .teams-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 14px 28px rgba(22, 21, 19, 0.08),
+      0 4px 10px rgba(22, 21, 19, 0.04);
+  }
+}
+
+html[data-reduce-motion="true"] .teams-card:hover,
+html[data-reduce-motion="true"] .teams-cta-btn:hover,
+html[data-reduce-motion="true"] .teams-cta-btn:active {
+  transform: none;
+}
+
+/* Entrance reveal for filtered lists and sections */
+@keyframes teamsFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.teams-reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .teams-reveal {
+    animation: teamsFadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+html[data-reduce-motion="true"] .teams-reveal {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Progress fill smooth width reveal */
+@keyframes teamsBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.teams-progress-fill {
+  transform-origin: left center;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .teams-progress-fill {
+    animation: teamsBarGrow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+html[data-reduce-motion="true"] .teams-progress-fill {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Filter tab bar with animated Anchor Positioning active underline */
+.teams-tablist {
+  position: relative;
+}
+
+.teams-tab[data-active="true"] {
+  anchor-name: --active-team-tab;
+}
+
+.teams-tablist::before {
+  content: "";
+  position: absolute;
+  position-anchor: --active-team-tab;
+  inset-block-start: calc(anchor(self-end) - 2px);
+  inset-inline-start: calc(anchor(self-start) + 12px);
+  inset-inline-end: calc(anchor(self-end) + 12px);
+  border-block-end: 3px solid #eab308;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .teams-tablist::before {
+    transition: inset 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+html[data-reduce-motion="true"] .teams-tablist::before {
+  transition: none;
+}
+
+@supports not (position-anchor: --active-team-tab) {
+  .teams-tablist::before {
+    content: none;
+  }
+
+  .teams-tab[data-active="true"] {
+    border-block-end: 3px solid #eab308;
+  }
+}
+
+/* Top-layer <dialog> enter/exit animations with fallback for Firefox/Safari */
+dialog.teams-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.teams-dialog {
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+dialog.teams-dialog::backdrop {
+  background-color: rgb(22 21 19 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.teams-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  :is(dialog.teams-dialog[open]):where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(dialog.teams-dialog[open]):where(:not([data-closing])) {
+    transform: scale(1) translateY(0);
+  }
+
+  @starting-style {
+    :is(dialog.teams-dialog[open]):where(:not([data-closing])) {
+      transform: scale(0.96) translateY(6px);
+    }
+  }
+}
+
+:is(dialog.teams-dialog[open]):where(:not([data-closing]))::backdrop {
+  background-color: rgb(22 21 19 / 0.45);
+  backdrop-filter: blur(3px);
+}
+
+@starting-style {
+  :is(dialog.teams-dialog[open]):where(:not([data-closing]))::backdrop {
+    background-color: rgb(22 21 19 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.teams-dialog,
+  dialog.teams-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+html[data-reduce-motion="true"] dialog.teams-dialog,
+html[data-reduce-motion="true"] dialog.teams-dialog::backdrop {
+  transition-duration: 0.05s;
+  transform: none !important;
+}
+
+/* Dark mode harmony scoped strictly to My Teams elements */
+html[data-theme="dark"] .teams-hero {
+  background-color: #15171c !important;
+  border-color: #2a2e38 !important;
+}
+
+html[data-theme="dark"] .teams-cta-btn {
+  border-color: #facc15;
+  box-shadow: 0 3px 0 #854d0e;
+}
+
+html[data-theme="dark"] .teams-tablist {
+  background-color: #15171c !important;
+  border-color: #2a2e38 !important;
+}
+
+html[data-theme="dark"] .teams-card-band {
+  background-color: #1b1e25 !important;
+  border-color: #2a2e38 !important;
+}

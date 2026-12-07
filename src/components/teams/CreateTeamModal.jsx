@@ -23,7 +23,63 @@ const initialFormState = {
   maxSize: 4,
 }
 
-// Native <dialog> modal for creating a new student team on MatesMake
+let supportsDisplayTransitionCache
+
+function canTransitionDisplay() {
+  if (supportsDisplayTransitionCache !== undefined) {
+    return supportsDisplayTransitionCache
+  }
+  if (
+    typeof window === 'undefined' ||
+    !window.CSS?.supports?.('transition-behavior', 'allow-discrete') ||
+    !document.body
+  ) {
+    return false
+  }
+  const probe = document.createElement('div')
+  probe.style.cssText =
+    'transition: display 1s allow-discrete !important; display: block;'
+  document.body.appendChild(probe)
+  const initialDisplay = getComputedStyle(probe).display
+  probe.style.display = 'none'
+  supportsDisplayTransitionCache =
+    initialDisplay === 'block' && getComputedStyle(probe).display === 'block'
+  probe.remove()
+  return supportsDisplayTransitionCache
+}
+
+function supportsTopLayerExit() {
+  return Boolean(
+    typeof window !== 'undefined' &&
+      window.CSS?.supports?.('overlay', 'auto') &&
+      canTransitionDisplay()
+  )
+}
+
+async function closeTopLayer(element) {
+  if (!element || !element.open) return
+
+  if (!supportsTopLayerExit()) {
+    element.setAttribute('data-closing', '')
+    const animations = element.getAnimations
+      ? element.getAnimations({ subtree: true })
+      : []
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((animation) => animation.finished)),
+        new Promise((resolve) => setTimeout(resolve, 600)),
+      ])
+    }
+    if (!element.hasAttribute('data-closing')) return
+    element.removeAttribute('data-closing')
+  }
+
+  if (element.open) {
+    element.close()
+  }
+}
+
+// Native <dialog> modal for creating a new student team on MatesMake with top-layer transitions
 export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
   const dialogRef = useRef(null)
   const pressedOutsideRef = useRef(false)
@@ -34,14 +90,30 @@ export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
     const dialog = dialogRef.current
     if (!dialog) return
 
-    if (isOpen && !dialog.open) {
-      setForm(initialFormState)
-      setErrorMessage('')
-      dialog.showModal()
-    } else if (!isOpen && dialog.open) {
-      dialog.close()
+    if (isOpen) {
+      dialog.removeAttribute('data-closing')
+      if (!dialog.open) {
+        setForm(initialFormState)
+        setErrorMessage('')
+        dialog.showModal()
+      }
+    } else if (dialog.open) {
+      closeTopLayer(dialog)
     }
   }, [isOpen])
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    function handleCancel(event) {
+      event.preventDefault()
+      onClose()
+    }
+
+    dialog.addEventListener('cancel', handleCancel)
+    return () => dialog.removeEventListener('cancel', handleCancel)
+  }, [onClose])
 
   function isPointerOutside(event, dialog) {
     const rect = dialog.getBoundingClientRect()
@@ -133,7 +205,9 @@ export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
     <dialog
       ref={dialogRef}
       aria-labelledby="create-team-modal-title"
-      onClose={onClose}
+      onClose={() => {
+        if (isOpen) onClose()
+      }}
       onPointerDown={(event) => {
         if (event.target !== dialogRef.current) {
           pressedOutsideRef.current = false
@@ -151,22 +225,26 @@ export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
         }
         pressedOutsideRef.current = false
       }}
-      className="m-auto w-[min(94vw,640px)] max-h-[90vh] overflow-visible rounded-2xl border border-[#E2DCD0] bg-transparent p-0 shadow-2xl"
+      className="teams-scope teams-dialog m-auto w-[min(94vw,640px)] max-h-[90vh] overflow-visible rounded-2xl border border-[#DED7CA] bg-transparent p-0 shadow-2xl"
     >
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="mm-surface-card animate-panel flex max-h-[90vh] flex-col overflow-hidden rounded-2xl bg-[#FCFBF7]"
+        className="mm-surface-card flex max-h-[90vh] flex-col overflow-hidden rounded-2xl bg-[#FCFBF7]"
       >
+        {/* Top Accent Strip */}
+        <div aria-hidden="true" className="h-1.5 w-full shrink-0 bg-[#FACC15]" />
+
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-4 border-b border-[#E2DCD0] px-6 py-4">
           <div>
-            <span className="inline-flex items-center rounded-md bg-[#FEF3C7] px-2 py-0.5 font-mono text-[11px] font-bold text-[#92400E]">
-              NEW TEAM
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FDE68A] bg-[#FEF3C7] px-2.5 py-0.5 text-xs font-bold text-[#854D0E]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#EAB308]" aria-hidden="true" />
+              New Squad
             </span>
             <h2
               id="create-team-modal-title"
-              className="mm-surface-text mt-1.5 font-display text-xl font-extrabold text-[#161513]"
+              className="mm-surface-text teams-display mt-1.5 text-xl font-extrabold text-[#161513]"
             >
               Create a Team
             </h2>
@@ -178,7 +256,7 @@ export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
             type="button"
             onClick={onClose}
             aria-label="Close create team modal"
-            className="mm-surface-muted mm-surface-text flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E2DCD0] text-[#4B4842] transition-colors hover:border-[#161513]"
+            className="mm-surface-muted mm-surface-text flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E2DCD0] bg-[#F5F2EB] text-[#4B4842] transition-colors hover:border-[#161513]"
           >
             <svg
               className="h-4 w-4"
@@ -284,7 +362,7 @@ export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
           {/* Collaboration Type + Max Team Size */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <span className="mm-surface-subtext mb-1 block text-[11px] font-bold text-[#4B4842]">
+              <span className="mm-surface-subtext mb-1 block text-xs font-bold text-[#4B4842]">
                 Collaboration Type
               </span>
               <div className="mm-surface-muted flex rounded-xl border border-[#D6CFC2] p-1">
@@ -311,7 +389,7 @@ export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
             </div>
 
             <div>
-              <span className="mm-surface-subtext mb-1 block text-[11px] font-bold text-[#4B4842]">
+              <span className="mm-surface-subtext mb-1 block text-xs font-bold text-[#4B4842]">
                 Maximum Team Size
               </span>
               <div className="mm-surface-muted flex items-center justify-between rounded-xl border border-[#D6CFC2] px-3 py-1.5">
@@ -319,18 +397,18 @@ export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
                   type="button"
                   onClick={() => adjustMaxSize(-1)}
                   aria-label="Decrease maximum team size"
-                  className="mm-surface-card mm-surface-text flex h-7 w-7 items-center justify-center rounded-lg border border-[#D6CFC2] font-mono text-sm font-bold hover:border-[#161513]"
+                  className="mm-surface-card mm-surface-text teams-num flex h-7 w-7 items-center justify-center rounded-lg border border-[#D6CFC2] text-sm font-bold hover:border-[#161513]"
                 >
                   -
                 </button>
-                <span className="mm-surface-text font-mono text-sm font-bold text-[#161513]">
+                <span className="mm-surface-text teams-num text-sm font-extrabold text-[#161513]">
                   {form.maxSize} students
                 </span>
                 <button
                   type="button"
                   onClick={() => adjustMaxSize(1)}
                   aria-label="Increase maximum team size"
-                  className="mm-surface-card mm-surface-text flex h-7 w-7 items-center justify-center rounded-lg border border-[#D6CFC2] font-mono text-sm font-bold hover:border-[#161513]"
+                  className="mm-surface-card mm-surface-text teams-num flex h-7 w-7 items-center justify-center rounded-lg border border-[#D6CFC2] text-sm font-bold hover:border-[#161513]"
                 >
                   +
                 </button>
@@ -421,7 +499,7 @@ export default function CreateTeamModal({ isOpen, onClose, onCreate }) {
           </button>
           <button
             type="submit"
-            className="rounded-xl bg-[#FACC15] px-5 py-2 text-xs font-extrabold text-[#161513] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#EAB308]"
+            className="teams-cta-btn rounded-xl bg-[#FACC15] px-5 py-2 text-xs font-extrabold text-[#161513]"
           >
             Create Team
           </button>
